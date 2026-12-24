@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="only light" />
+    <title>Tổng quan – Quản trị HuangStyle</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../assets/css/fonts.css" />
+    <link rel="stylesheet" href="../assets/vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="../assets/vendor/fa/css/all.min.css" />
+    <link rel="stylesheet" href="../assets/css/style.css" />
+    <link rel="stylesheet" href="../assets/css/admin.css" />
+    <link rel="stylesheet" href="../assets/css/pages/ad-index.css" />
+  </head>
+  <body class="adm">
+    <div class="shell">
+      <aside class="side" id="side" aria-label="Menu quản trị">
+        <a class="brand" href="index.html"><img src="../assets/img/logo.svg" alt="" /><span>Huang<b>Style</b></span></a>
+        <a class="mi" data-id="index" data-roles="Nhân viên,Chủ cửa hàng" href="index.html"><i class="fa-solid fa-chart-pie"></i>Tổng quan</a>
+        <a class="mi" data-id="don-thue" data-roles="Nhân viên,Chủ cửa hàng" href="don-thue.html"><i class="fa-solid fa-file-invoice"></i>Quản lý đơn thuê<span class="badge-n" title="Việc đang chờ xử lý"></span></a>
+        <a class="mi" data-id="khach-hang" data-roles="Nhân viên,Chủ cửa hàng" href="khach-hang.html"><i class="fa-solid fa-users"></i>Quản lý khách hàng</a>
+        <div class="grp" data-roles="Chủ cửa hàng">Cửa hàng</div>
+        <a class="mi" data-id="trang-phuc" data-roles="Chủ cửa hàng" href="trang-phuc.html"><i class="fa-solid fa-shirt"></i>Quản lý trang phục</a>
+        <a class="mi" data-id="kho" data-roles="Chủ cửa hàng" href="kho.html"><i class="fa-solid fa-boxes-stacked"></i>Quản lý kho</a>
+        <a class="mi" data-id="nha-cung-cap" data-roles="Chủ cửa hàng" href="nha-cung-cap.html"><i class="fa-solid fa-truck-field"></i>Quản lý nhà cung cấp</a>
+        <div class="grp" data-roles="Chủ cửa hàng">Nhân sự</div>
+        <a class="mi" data-id="nhan-vien" data-roles="Chủ cửa hàng" href="nhan-vien.html"><i class="fa-solid fa-id-badge"></i>Quản lý nhân viên</a>
+        <a class="mi" data-id="tai-khoan" data-roles="Chủ cửa hàng" href="tai-khoan.html"><i class="fa-solid fa-user-shield"></i>Quản lý tài khoản và phân quyền</a>
+        <div class="grp" data-roles="Chủ cửa hàng">Thống kê</div>
+        <a class="mi" data-id="bao-cao" data-roles="Chủ cửa hàng" href="bao-cao.html"><i class="fa-solid fa-chart-line"></i>Báo cáo thống kê</a>
+        <div class="foot">
+          <div class="fw-semibold" id="aName"></div>
+          <div class="text-muted2 small mb-2" id="aRole"></div>
+          <button class="btn btn-line btn-sm w-100" id="aLogout"><i class="fa-solid fa-right-from-bracket me-1"></i>Đăng xuất</button>
+        </div>
+      </aside>
+      <div class="main">
+        <header class="top">
+          <button class="btn btn-line btn-sm burger" id="aBurger" aria-label="Mở menu"><i class="fa-solid fa-bars"></i></button>
+          <h1>Tổng quan</h1>
+          <div class="who">
+            <span class="role" id="aRoleTag"></span>
+            <span class="nm" id="aNm"></span>
+            <span class="av" id="aAv" aria-hidden="true"></span>
+          </div>
+        </header>
+        <main class="page" id="page">
+          <div class="card-a d-none" id="noQuyen">
+            <div class="empty"><i class="fa-regular fa-hand"></i>Chức năng này chỉ dành cho Chủ cửa hàng. Tài khoản nhân viên không có quyền truy cập.</div>
+            <div class="text-center"><a class="btn btn-ink" href="index.html">Về trang tổng quan</a></div>
+          </div>
+          <p class="text-muted2 mb-3">Xin chào <b id="ten"></b>. <span id="homNay"></span></p>
+          <div class="row g-3 mb-4" id="viec">
+            <div class="col-6 col-xl">
+              <a class="stat h-100" id="stCho" href="don-thue.html"><span class="ic ic-c"><i class="fa-solid fa-hourglass-half"></i></span><span><span class="v d-block"></span><span class="l">Đơn chờ xác nhận</span></span></a>
+            </div>
+            <div class="col-6 col-xl">
+              <a class="stat h-100" id="stCoc" href="don-thue.html"><span class="ic ic-b"><i class="fa-solid fa-money-bill-wave"></i></span><span><span class="v d-block"></span><span class="l">Khách báo đã chuyển cọc</span></span></a>
+            </div>
+            <div class="col-6 col-xl">
+              <a class="stat h-100" id="stGiao" href="don-thue.html"><span class="ic ic-g"><i class="fa-solid fa-hand-holding"></i></span><span><span class="v d-block"></span><span class="l">Cần giao trang phục</span></span></a>
+            </div>
+            <div class="col-6 col-xl">
+              <a class="stat h-100" id="stTra" href="don-thue.html"><span class="ic ic-p"><i class="fa-solid fa-rotate-left"></i></span><span><span class="v d-block"></span><span class="l">Đến hạn nhận trả</span></span></a>
+            </div>
+            <div class="col-6 col-xl">
+              <a class="stat h-100" id="stQua" href="don-thue.html"><span class="ic ic-r"><i class="fa-solid fa-triangle-exclamation"></i></span><span><span class="v d-block"></span><span class="l">Đơn quá hạn trả</span></span></a>
+            </div>
+          </div>
+          <div class="row g-3 mb-4" id="soLieu">
+            <div class="col-md-4"><div class="stat"><span class="ic ic-g"><i class="fa-solid fa-sack-dollar"></i></span><span><span class="v d-block" id="vDoanhThu"></span><span class="l">Doanh thu tháng này</span></span></div></div>
+            <div class="col-md-4"><div class="stat"><span class="ic ic-p"><i class="fa-solid fa-shirt"></i></span><span><span class="v d-block" id="vTrangPhuc"></span><span class="l">Trang phục đang cho thuê</span></span></div></div>
+            <div class="col-md-4"><div class="stat"><span class="ic ic-b"><i class="fa-solid fa-users"></i></span><span><span class="v d-block" id="vKhach"></span><span class="l">Khách hàng đã đăng ký</span></span></div></div>
+          </div>
+          <div class="row g-3">
+            <div class="col-lg-7">
+              <div class="card-a h-100">
+                <h2 class="h6 mb-3">Việc cần xử lý</h2>
+                <div id="coViec">
+                  <div class="tblw border-0"><table class="tbl"><tbody id="dsViec"></tbody></table></div>
+                  <div class="small text-muted2 mt-2" id="conViec"></div>
+                </div>
+                <div class="empty" id="khongViec"><i class="fa-regular fa-circle-check"></i>Không có việc nào đang chờ. Cửa hàng đã xử lý xong.</div>
+              </div>
+            </div>
+            <div class="col-lg-5">
+              <div class="card-a h-100">
+                <h2 class="h6 mb-3">Giao và nhận trả trong 7 ngày tới</h2>
+                <div id="dsSoon"></div>
+                <div class="empty" id="khongSoon"><i class="fa-regular fa-calendar"></i>Không có lịch giao hoặc trả trong 7 ngày tới</div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+    <div class="scrim" id="aScrim"></div>
+    <div class="modal fade" id="mConfirm" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h5 mb-0">Xác nhận</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+          </div>
+          <div class="modal-body cf-body"></div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-line" data-bs-dismiss="modal">Không</button>
+            <button type="button" class="btn btn-son cf-ok">Đồng ý</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="toast-wrap" role="status" aria-live="polite"></div>
+    <div id="tplToast" class="d-none" aria-hidden="true">
+      <div class="toast-hs"><i class="fa-solid"></i><span></span></div>
+    </div>
+    <table class="d-none" aria-hidden="true"><tbody id="tplViec">
+      <tr>
+        <td class="fw-semibold ma"></td>
+        <td><span class="kh"></span><div class="text-muted2 small tp"></div></td>
+        <td><span class="pill"></span></td>
+        <td class="act"><a class="btn btn-line btn-sm xuly" href="#">Xử lý</a></td>
+      </tr>
+    </tbody></table>
+    <div id="tplSoon" class="d-none" aria-hidden="true">
+      <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+        <div><b class="ma"></b> · <span class="tp"></span><div class="text-muted2 small kh"></div></div>
+        <div class="text-end"><span class="pill"></span><div class="small text-muted2 ngay"></div></div>
+      </div>
+    </div>
+    <script src="../assets/vendor/jquery/jquery.min.js"></script>
+    <script src="../assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/store.js"></script>
+    <script src="../assets/js/rules.js"></script>
+    <script src="../assets/js/ui.js"></script>
+    <script src="../assets/js/admin-ui.js"></script>
+    <script src="../assets/js/pages/ad-index.js"></script>
+  </body>
+</html>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -60 480 680" role="img" aria-label="Trang phục treo trên móc"><path d="M240 -60V30" stroke="#2b2e5e" stroke-width="6"/><path d="M240 30Q300 40 300 70H180Q180 40 240 30" fill="none" stroke="#2b2e5e" stroke-width="6"/><path d="M205 105Q240 128 275 105L305 135L291 182L297 478L240 488L183 478L189 182L175 135Z" fill="#ee4b2b"/>
+<path d="M175 135L128 335L154 344L190 192Z" fill="#c43a1e"/><path d="M305 135L352 335L326 344L290 192Z" fill="#c43a1e"/>
+<path d="M196 478H240L236 580H192Z" fill="#f4f1ec"/><path d="M240 478H284L288 580H244Z" fill="#e6e1d8"/>
+<path d="M240 128V488" stroke="#c43a1e" stroke-width="2"/><path d="M205 105Q240 150 275 105" stroke="#ffc933" stroke-width="4" fill="none"/>
+<circle cx="240" cy="250" r="9" fill="#ffc933"/><circle cx="240" cy="320" r="9" fill="#ffc933"/><circle cx="240" cy="390" r="9" fill="#ffc933"/></svg>

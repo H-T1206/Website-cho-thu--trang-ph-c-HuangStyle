@@ -1,0 +1,44 @@
+[
+ {
+  "maTK": "TK01",
+  "tenDangNhap": "chucuahang",
+  "matKhau": "e0183864",
+  "vaiTro": "Chủ cửa hàng",
+  "trangThai": "Hoạt động"
+ },
+ {
+  "maTK": "TK02",
+  "tenDangNhap": "nv_minh",
+  "matKhau": "329ad0c8",
+  "vaiTro": "Nhân viên",
+  "trangThai": "Hoạt động"
+ },
+ {
+  "maTK": "TK03",
+  "tenDangNhap": "lan01",
+  "matKhau": "12cdf16b",
+  "vaiTro": "Khách hàng",
+  "trangThai": "Hoạt động"
+ },
+ {
+  "maTK": "TK04",
+  "tenDangNhap": "minh02",
+  "matKhau": "4f44c2a5",
+  "vaiTro": "Khách hàng",
+  "trangThai": "Hoạt động"
+ },
+ {
+  "maTK": "TK05",
+  "tenDangNhap": "tuan03",
+  "matKhau": "15a430b8",
+  "vaiTro": "Khách hàng",
+  "trangThai": "Hoạt động"
+ },
+ {
+  "maTK": "TK06",
+  "tenDangNhap": "hoa04",
+  "matKhau": "3174fbe3",
+  "vaiTro": "Khách hàng",
+  "trangThai": "Hoạt động"
+ }
+]

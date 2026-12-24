@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="only light" />
+    <title>Tài khoản và phân quyền – Quản trị HuangStyle</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../assets/css/fonts.css" />
+    <link rel="stylesheet" href="../assets/vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="../assets/vendor/fa/css/all.min.css" />
+    <link rel="stylesheet" href="../assets/css/style.css" />
+    <link rel="stylesheet" href="../assets/css/admin.css" />
+    <link rel="stylesheet" href="../assets/css/pages/ad-tai-khoan.css" />
+  </head>
+  <body class="adm">
+    <div class="shell">
+      <aside class="side" id="side" aria-label="Menu quản trị">
+        <a class="brand" href="index.html"><img src="../assets/img/logo.svg" alt="" /><span>Huang<b>Style</b></span></a>
+        <a class="mi" data-id="index" data-roles="Nhân viên,Chủ cửa hàng" href="index.html"><i class="fa-solid fa-chart-pie"></i>Tổng quan</a>
+        <a class="mi" data-id="don-thue" data-roles="Nhân viên,Chủ cửa hàng" href="don-thue.html"><i class="fa-solid fa-file-invoice"></i>Quản lý đơn thuê<span class="badge-n" title="Việc đang chờ xử lý"></span></a>
+        <a class="mi" data-id="khach-hang" data-roles="Nhân viên,Chủ cửa hàng" href="khach-hang.html"><i class="fa-solid fa-users"></i>Quản lý khách hàng</a>
+        <div class="grp" data-roles="Chủ cửa hàng">Cửa hàng</div>
+        <a class="mi" data-id="trang-phuc" data-roles="Chủ cửa hàng" href="trang-phuc.html"><i class="fa-solid fa-shirt"></i>Quản lý trang phục</a>
+        <a class="mi" data-id="kho" data-roles="Chủ cửa hàng" href="kho.html"><i class="fa-solid fa-boxes-stacked"></i>Quản lý kho</a>
+        <a class="mi" data-id="nha-cung-cap" data-roles="Chủ cửa hàng" href="nha-cung-cap.html"><i class="fa-solid fa-truck-field"></i>Quản lý nhà cung cấp</a>
+        <div class="grp" data-roles="Chủ cửa hàng">Nhân sự</div>
+        <a class="mi" data-id="nhan-vien" data-roles="Chủ cửa hàng" href="nhan-vien.html"><i class="fa-solid fa-id-badge"></i>Quản lý nhân viên</a>
+        <a class="mi" data-id="tai-khoan" data-roles="Chủ cửa hàng" href="tai-khoan.html"><i class="fa-solid fa-user-shield"></i>Quản lý tài khoản và phân quyền</a>
+        <div class="grp" data-roles="Chủ cửa hàng">Thống kê</div>
+        <a class="mi" data-id="bao-cao" data-roles="Chủ cửa hàng" href="bao-cao.html"><i class="fa-solid fa-chart-line"></i>Báo cáo thống kê</a>
+        <div class="foot">
+          <div class="fw-semibold" id="aName"></div>
+          <div class="text-muted2 small mb-2" id="aRole"></div>
+          <button class="btn btn-line btn-sm w-100" id="aLogout"><i class="fa-solid fa-right-from-bracket me-1"></i>Đăng xuất</button>
+        </div>
+      </aside>
+      <div class="main">
+        <header class="top">
+          <button class="btn btn-line btn-sm burger" id="aBurger" aria-label="Mở menu"><i class="fa-solid fa-bars"></i></button>
+          <h1>Tài khoản và phân quyền</h1>
+          <div class="who">
+            <span class="role" id="aRoleTag"></span>
+            <span class="nm" id="aNm"></span>
+            <span class="av" id="aAv" aria-hidden="true"></span>
+          </div>
+        </header>
+        <main class="page" id="page">
+          <div class="card-a d-none" id="noQuyen">
+            <div class="empty"><i class="fa-regular fa-hand"></i>Chức năng này chỉ dành cho Chủ cửa hàng. Tài khoản nhân viên không có quyền truy cập.</div>
+            <div class="text-center"><a class="btn btn-ink" href="index.html">Về trang tổng quan</a></div>
+          </div>
+          <div class="toolbar">
+            <input class="form-control grow" id="q" placeholder="Tìm theo tên đăng nhập hoặc họ tên nhân viên" aria-label="Tìm tài khoản" />
+            <select class="form-select" id="vt" aria-label="Vai trò">
+              <option value="">Mọi vai trò</option>
+              <option>Nhân viên</option>
+              <option>Chủ cửa hàng</option>
+            </select>
+            <select class="form-select" id="tt" aria-label="Trạng thái">
+              <option value="">Mọi trạng thái</option>
+              <option>Hoạt động</option>
+              <option>Bị khóa</option>
+            </select>
+            <button class="btn btn-son sp" id="add"><i class="fa-solid fa-plus me-1"></i>Cấp tài khoản</button>
+          </div>
+          <div class="tblw">
+            <table class="tbl">
+              <thead>
+                <tr><th>Mã</th><th>Tên đăng nhập</th><th>Nhân viên</th><th>Vai trò</th><th>Trạng thái</th><th></th></tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+            <div id="none"><div class="empty d-none"><i class="fa-regular fa-user-shield"></i>Không tìm thấy tài khoản</div></div>
+          </div>
+        </main>
+      </div>
+    </div>
+    <div class="scrim" id="aScrim"></div>
+    <div class="modal fade" id="mCap" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h5 mb-0"></h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+          </div>
+          <form novalidate>
+            <div class="modal-body">
+              
+              <div class="row g-3">
+            <div class="col-12"><label class="form-label" for="mCap_nv">Hồ sơ nhân viên</label><select class="form-select" id="mCap_nv" name="nv"></select><div class="fld-err" data-err="nv" role="alert"></div></div>
+            <div class="col-6"><label class="form-label" for="mCap_ten">Tên đăng nhập <span class="text-danger">*</span></label><input class="form-control" id="mCap_ten" name="ten" type="text" value="" placeholder="" autocomplete="off"><div class="form-text">4–20 ký tự: chữ, số, dấu _ hoặc .</div><div class="fld-err" data-err="ten" role="alert"></div></div>
+            <div class="col-6"><label class="form-label" for="mCap_mk">Mật khẩu ban đầu <span class="text-danger">*</span></label><input class="form-control" id="mCap_mk" name="mk" type="password" value="" placeholder="" autocomplete="off"><div class="form-text">Ít nhất 6 ký tự.</div><div class="fld-err" data-err="mk" role="alert"></div></div>
+            <div class="col-12"><label class="form-label" for="mCap_vt">Vai trò</label><select class="form-select" id="mCap_vt" name="vt"><option value="Nhân viên">Nhân viên</option><option value="Chủ cửa hàng">Chủ cửa hàng</option></select><div class="fld-err" data-err="vt" role="alert"></div></div>
+              </div>
+              <div class="fld-err mt-2" data-err="_" role="alert"></div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-line" data-bs-dismiss="modal">Hủy</button>
+              <button type="submit" class="btn btn-son">Tạo tài khoản</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="mQuyen" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h5 mb-0"></h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+          </div>
+          <form novalidate>
+            <div class="modal-body">
+              
+              <div class="row g-3">
+            <div class="col-12"><label class="form-label" for="mQuyen_vt">Vai trò</label><select class="form-select" id="mQuyen_vt" name="vt"><option value="Nhân viên">Nhân viên</option><option value="Chủ cửa hàng">Chủ cửa hàng</option></select><div class="form-text">Vai trò mới có hiệu lực từ lần đăng nhập sau: nhân viên chỉ thấy Đơn thuê và Khách hàng; chủ cửa hàng thấy toàn bộ chức năng.</div><div class="fld-err" data-err="vt" role="alert"></div></div>
+              </div>
+              <div class="fld-err mt-2" data-err="_" role="alert"></div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-line" data-bs-dismiss="modal">Hủy</button>
+              <button type="submit" class="btn btn-son">Lưu</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="mMatKhau" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h5 mb-0"></h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+          </div>
+          <form novalidate>
+            <div class="modal-body">
+              
+              <div class="row g-3">
+            <div class="col-12"><label class="form-label" for="mMatKhau_mk">Mật khẩu mới <span class="text-danger">*</span></label><input class="form-control" id="mMatKhau_mk" name="mk" type="password" value="" placeholder="" autocomplete="off"><div class="form-text">Ít nhất 6 ký tự.</div><div class="fld-err" data-err="mk" role="alert"></div></div>
+              </div>
+              <div class="fld-err mt-2" data-err="_" role="alert"></div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-line" data-bs-dismiss="modal">Hủy</button>
+              <button type="submit" class="btn btn-son">Lưu</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="mKhoa" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h5 mb-0">Khóa tài khoản</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+          </div>
+          <div class="modal-body">Khóa tài khoản <b class="ten"></b>? Người này sẽ không đăng nhập được.</div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-line" data-bs-dismiss="modal">Không</button>
+            <button type="button" class="btn btn-danger cf-ok">Khóa tài khoản</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="mMo" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h5 mb-0">Mở tài khoản</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+          </div>
+          <div class="modal-body">Mở lại tài khoản <b class="ten"></b>?</div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-line" data-bs-dismiss="modal">Không</button>
+            <button type="button" class="btn btn-son cf-ok">Mở tài khoản</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="mConfirm" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h5 mb-0">Xác nhận</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+          </div>
+          <div class="modal-body cf-body"></div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-line" data-bs-dismiss="modal">Không</button>
+            <button type="button" class="btn btn-son cf-ok">Đồng ý</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="toast-wrap" role="status" aria-live="polite"></div>
+    <div id="tplToast" class="d-none" aria-hidden="true">
+      <div class="toast-hs"><i class="fa-solid"></i><span></span></div>
+    </div>
+    <div id="tplOptNV" class="d-none" aria-hidden="true"><option></option></div>
+    <table class="d-none" aria-hidden="true"><tbody id="tplTK">
+      <tr>
+        <td class="fw-semibold ma"></td>
+        <td><span class="ten"></span> <span class="pill p-info ban">Bạn</span></td>
+        <td class="nv"></td>
+        <td><span class="pill vai-tro"></span></td>
+        <td><span class="pill tt"></span></td>
+        <td class="act"><button class="btn btn-line btn-sm btn-quyen">Phân quyền</button><button class="btn btn-line btn-sm btn-mk">Đặt lại mật khẩu</button><button class="btn btn-line btn-sm btn-khoa">Khóa</button><button class="btn btn-line btn-sm btn-mo">Mở tài khoản</button></td>
+      </tr>
+    </tbody></table>
+    <script src="../assets/vendor/jquery/jquery.min.js"></script>
+    <script src="../assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/store.js"></script>
+    <script src="../assets/js/rules.js"></script>
+    <script src="../assets/js/ui.js"></script>
+    <script src="../assets/js/admin-ui.js"></script>
+    <script src="../assets/js/pages/ad-tai-khoan.js"></script>
+  </body>
+</html>

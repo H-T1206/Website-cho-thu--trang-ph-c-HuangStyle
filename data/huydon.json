@@ -1,0 +1,23 @@
+[
+ {
+  "maHuy": "H008",
+  "maDon": "D008",
+  "_ngay": -6,
+  "benHuy": "Khách hàng",
+  "lyDoHuy": "Đổi lịch diễn"
+ },
+ {
+  "maHuy": "H009",
+  "maDon": "D009",
+  "_ngay": -4,
+  "benHuy": "Hệ thống",
+  "lyDoHuy": "Quá hạn đặt cọc"
+ },
+ {
+  "maHuy": "H023",
+  "maDon": "D023",
+  "_ngay": -16,
+  "benHuy": "Nhân viên",
+  "lyDoHuy": "Cửa hàng thiếu phụ kiện, báo khách đổi bộ"
+ }
+]

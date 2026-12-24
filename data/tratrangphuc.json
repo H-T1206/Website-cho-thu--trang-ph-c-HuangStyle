@@ -1,0 +1,101 @@
+[
+ {
+  "maTra": "TT006",
+  "maDon": "D006",
+  "_ngay": -7,
+  "phiTraMuon": 0,
+  "mucHuHong": "Không",
+  "moTaHuHong": "",
+  "tienPhatHuHong": 0
+ },
+ {
+  "maTra": "TT007",
+  "maDon": "D007",
+  "_ngay": -23,
+  "phiTraMuon": 0,
+  "mucHuHong": "Nhẹ",
+  "moTaHuHong": "Tuột chỉ ở viền áo choàng",
+  "tienPhatHuHong": 50000
+ },
+ {
+  "maTra": "TT016",
+  "maDon": "D016",
+  "_ngay": -93,
+  "phiTraMuon": 0,
+  "mucHuHong": "Không",
+  "moTaHuHong": "",
+  "tienPhatHuHong": 0
+ },
+ {
+  "maTra": "TT017",
+  "maDon": "D017",
+  "_ngay": -70,
+  "phiTraMuon": 180000,
+  "mucHuHong": "Không",
+  "moTaHuHong": "",
+  "tienPhatHuHong": 0
+ },
+ {
+  "maTra": "TT018",
+  "maDon": "D018",
+  "_ngay": -62,
+  "phiTraMuon": 0,
+  "mucHuHong": "Không",
+  "moTaHuHong": "",
+  "tienPhatHuHong": 0
+ },
+ {
+  "maTra": "TT019",
+  "maDon": "D019",
+  "_ngay": -53,
+  "phiTraMuon": 0,
+  "mucHuHong": "Không",
+  "moTaHuHong": "",
+  "tienPhatHuHong": 0
+ },
+ {
+  "maTra": "TT020",
+  "maDon": "D020",
+  "_ngay": -42,
+  "phiTraMuon": 0,
+  "mucHuHong": "Không",
+  "moTaHuHong": "",
+  "tienPhatHuHong": 0
+ },
+ {
+  "maTra": "TT021",
+  "maDon": "D021",
+  "_ngay": -38,
+  "phiTraMuon": 0,
+  "mucHuHong": "Nhẹ",
+  "moTaHuHong": "Bung đường chỉ ở gấu váy",
+  "tienPhatHuHong": 150000
+ },
+ {
+  "maTra": "TT022",
+  "maDon": "D022",
+  "_ngay": -27,
+  "phiTraMuon": 0,
+  "mucHuHong": "Không",
+  "moTaHuHong": "",
+  "tienPhatHuHong": 0
+ },
+ {
+  "maTra": "TT024",
+  "maDon": "D024",
+  "_ngay": -10,
+  "phiTraMuon": 0,
+  "mucHuHong": "Không",
+  "moTaHuHong": "",
+  "tienPhatHuHong": 0
+ },
+ {
+  "maTra": "TT025",
+  "maDon": "D025",
+  "_ngay": -9,
+  "phiTraMuon": 0,
+  "mucHuHong": "Không",
+  "moTaHuHong": "",
+  "tienPhatHuHong": 0
+ }
+]

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="only light" />
+    <title>Đơn của tôi – HuangStyle</title>
+    <meta name="description" content="Theo dõi và lọc các đơn thuê trang phục của bạn." />
+    <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/css/fonts.css" />
+    <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="assets/vendor/fa/css/all.min.css" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/pages/don-cua-toi.css" />
+  </head>
+  <body>
+    <div id="hdr"></div>
+    <main id="main">
+      <div class="pagehead">
+        <div class="container">
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="index.html">Trang chủ</a></li>
+              <li class="breadcrumb-item active" aria-current="page">Đơn của tôi</li>
+            </ol>
+          </nav>
+          <h1>Đơn thuê của tôi</h1>
+        </div>
+      </div>
+      <div class="container py-4">
+        <div id="warn">
+          <div class="notice bad mb-3 d-none" id="hanChe">
+            <i class="fa-solid fa-ban"></i>
+            <div><b>Tài khoản của bạn đang bị hạn chế thuê.</b> Bạn vẫn xem được các đơn cũ nhưng chưa thể đặt thuê mới.</div>
+          </div>
+        </div>
+        <div class="tabs-status" id="tabs" role="tablist" aria-label="Lọc đơn theo trạng thái"></div>
+        <div class="vstack gap-3" id="list" aria-live="polite">
+          <!-- Hiện khi không có đơn nào -->
+          <div class="empty d-none" id="empty">
+            <i class="fa-solid fa-receipt"></i>
+            <h3 id="emptyT"></h3>
+            <p>Chọn một bộ trang phục và ngày thuê để bắt đầu.</p>
+            <a class="btn btn-son" href="trang-phuc.html">Xem trang phục</a>
+          </div>
+        </div>
+      </div>
+    </main>
+    <div id="ftr"></div>
+    <div class="toast-wrap" role="status" aria-live="polite"></div>
+    <div id="tplToast" class="d-none" aria-hidden="true">
+      <div class="toast-hs"><i class="fa-solid"></i><span></span></div>
+    </div>
+    <!-- Mẫu một nút lọc trạng thái -->
+    <div id="tplTab" class="d-none" aria-hidden="true">
+      <button type="button" role="tab" class="btn btn-sm chip" data-t="" aria-selected="false"><span class="lb"></span> <span class="ms-1 opacity-75">(<span class="n"></span>)</span></button>
+    </div>
+    <!-- Mẫu một thẻ đơn thuê -->
+    <div id="tplOrder" class="d-none" aria-hidden="true">
+      <article class="ocard">
+        <img src="" alt="" />
+        <div>
+          <div class="meta ma"></div>
+          <h3 class="ten"></h3>
+          <div class="meta chiTiet"></div>
+          <div class="meta mt-1">
+            <span class="h-cho text-warning-emphasis d-none"><i class="fa-solid fa-hourglass-half me-1"></i>Đơn đang chờ cửa hàng xác nhận</span>
+            <span class="h-baochuyen text-primary d-none"><i class="fa-solid fa-clock me-1"></i>Đã báo chuyển cọc, chờ cửa hàng xác nhận</span>
+            <span class="h-coc text-danger d-none"><i class="fa-solid fa-stopwatch me-1"></i>Đặt cọc trước <span class="han"></span></span>
+            <span class="h-quahan text-danger d-none"><i class="fa-solid fa-triangle-exclamation me-1"></i>Quá hạn trả <span class="soNgay"></span> ngày</span>
+            <span class="h-huy d-none"></span>
+          </div>
+        </div>
+        <div class="side">
+          <span class="status"></span>
+          <div class="price"></div>
+          <div class="d-flex gap-2">
+            <a class="btn btn-son btn-sm cta d-none" href="#">Đặt cọc</a>
+            <a class="btn btn-line btn-sm xem" href="#">Chi tiết</a>
+          </div>
+        </div>
+      </article>
+    </div>
+    <script src="assets/vendor/jquery/jquery.min.js"></script>
+    <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/store.js"></script>
+    <script src="assets/js/rules.js"></script>
+    <script src="assets/js/ui.js"></script>
+    <script src="assets/js/pages/don-cua-toi.js"></script>
+  </body>
+</html>

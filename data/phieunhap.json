@@ -1,0 +1,38 @@
+[
+ {
+  "maPN": "PN01",
+  "maTP": "TP01",
+  "maNCC": "NCC01",
+  "loaiNhap": "May mới",
+  "ngayNhap": "2026-01-05",
+  "soLuong": 1,
+  "donGia": 3000000
+ },
+ {
+  "maPN": "PN02",
+  "maTP": "TP03",
+  "maNCC": "NCC01",
+  "loaiNhap": "May mới",
+  "ngayNhap": "2026-02-12",
+  "soLuong": 1,
+  "donGia": 2500000
+ },
+ {
+  "maPN": "PN03",
+  "maTP": "TP07",
+  "maNCC": "NCC02",
+  "loaiNhap": "Mua mới",
+  "ngayNhap": "2026-03-20",
+  "soLuong": 2,
+  "donGia": 1800000
+ },
+ {
+  "maPN": "PN04",
+  "maTP": "TP05",
+  "maNCC": "NCC03",
+  "loaiNhap": "Nhận ký gửi",
+  "ngayNhap": "2026-04-02",
+  "soLuong": 1,
+  "donGia": 0
+ }
+]

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="only light" />
+    <title>Đăng ký – HuangStyle</title>
+    <meta name="description" content="Tạo tài khoản khách hàng HuangStyle." />
+    <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/css/fonts.css" />
+    <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="assets/vendor/fa/css/all.min.css" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/auth.css" />
+    <link rel="stylesheet" href="assets/css/pages/dang-ky.css" />
+  </head>
+  <body>
+    <div id="hdr"></div>
+    <main id="main" class="auth">
+      <div class="auth-art">
+        <h2>Tạo tài khoản khách hàng</h2>
+        <p>Chỉ mất một phút. Sau đó bạn có thể đặt thuê và theo dõi mọi đơn của mình.</p>
+        <img src="assets/img/hero.svg" alt="" />
+      </div>
+      <div class="auth-form">
+        <div class="in">
+          <h1 class="h2 mb-1">Đăng ký</h1>
+          <p class="text-muted2 mb-4">Đã có tài khoản? <a href="dang-nhap.html" class="fw-semibold">Đăng nhập</a></p>
+          <form id="f" novalidate>
+            <div class="mb-3">
+              <label class="form-label" for="hoTen">Họ và tên</label>
+              <input class="form-control" id="hoTen" autocomplete="name" />
+              <div class="invalid-feedback"></div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="soDienThoai">Số điện thoại</label>
+              <input
+                class="form-control"
+                id="soDienThoai"
+                inputmode="tel"
+                autocomplete="tel"
+                placeholder="0912345678"
+              />
+              <div class="invalid-feedback"></div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="tenDangNhap">Tên đăng nhập</label>
+              <input class="form-control" id="tenDangNhap" autocomplete="username" />
+              <div class="invalid-feedback"></div>
+            </div>
+            <div class="row g-3 mb-3">
+              <div class="col-sm-6">
+                <label class="form-label" for="matKhau">Mật khẩu</label>
+                <input class="form-control" type="password" id="matKhau" autocomplete="new-password" />
+                <div class="invalid-feedback"></div>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label" for="nhapLai">Nhập lại mật khẩu</label>
+                <input class="form-control" type="password" id="nhapLai" autocomplete="new-password" />
+                <div class="invalid-feedback"></div>
+              </div>
+            </div>
+            <button class="btn btn-son btn-lg w-100" type="submit">Tạo tài khoản</button>
+          </form>
+        </div>
+      </div>
+    </main>
+    <div id="ftr"></div>
+    <div class="toast-wrap" role="status" aria-live="polite"></div>
+    <div id="tplToast" class="d-none" aria-hidden="true">
+      <div class="toast-hs"><i class="fa-solid"></i><span></span></div>
+    </div>
+    <script src="assets/vendor/jquery/jquery.min.js"></script>
+    <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/store.js"></script>
+    <script src="assets/js/rules.js"></script>
+    <script src="assets/js/ui.js"></script>
+    <script src="assets/js/pages/dang-ky.js"></script>
+  </body>
+</html>

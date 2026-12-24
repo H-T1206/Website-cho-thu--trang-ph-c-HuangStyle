@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="only light" />
+    <title>Nhà cung cấp – Quản trị HuangStyle</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../assets/css/fonts.css" />
+    <link rel="stylesheet" href="../assets/vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="../assets/vendor/fa/css/all.min.css" />
+    <link rel="stylesheet" href="../assets/css/style.css" />
+    <link rel="stylesheet" href="../assets/css/admin.css" />
+    <link rel="stylesheet" href="../assets/css/pages/ad-nha-cung-cap.css" />
+  </head>
+  <body class="adm">
+    <div class="shell">
+      <aside class="side" id="side" aria-label="Menu quản trị">
+        <a class="brand" href="index.html"><img src="../assets/img/logo.svg" alt="" /><span>Huang<b>Style</b></span></a>
+        <a class="mi" data-id="index" data-roles="Nhân viên,Chủ cửa hàng" href="index.html"><i class="fa-solid fa-chart-pie"></i>Tổng quan</a>
+        <a class="mi" data-id="don-thue" data-roles="Nhân viên,Chủ cửa hàng" href="don-thue.html"><i class="fa-solid fa-file-invoice"></i>Quản lý đơn thuê<span class="badge-n" title="Việc đang chờ xử lý"></span></a>
+        <a class="mi" data-id="khach-hang" data-roles="Nhân viên,Chủ cửa hàng" href="khach-hang.html"><i class="fa-solid fa-users"></i>Quản lý khách hàng</a>
+        <div class="grp" data-roles="Chủ cửa hàng">Cửa hàng</div>
+        <a class="mi" data-id="trang-phuc" data-roles="Chủ cửa hàng" href="trang-phuc.html"><i class="fa-solid fa-shirt"></i>Quản lý trang phục</a>
+        <a class="mi" data-id="kho" data-roles="Chủ cửa hàng" href="kho.html"><i class="fa-solid fa-boxes-stacked"></i>Quản lý kho</a>
+        <a class="mi" data-id="nha-cung-cap" data-roles="Chủ cửa hàng" href="nha-cung-cap.html"><i class="fa-solid fa-truck-field"></i>Quản lý nhà cung cấp</a>
+        <div class="grp" data-roles="Chủ cửa hàng">Nhân sự</div>
+        <a class="mi" data-id="nhan-vien" data-roles="Chủ cửa hàng" href="nhan-vien.html"><i class="fa-solid fa-id-badge"></i>Quản lý nhân viên</a>
+        <a class="mi" data-id="tai-khoan" data-roles="Chủ cửa hàng" href="tai-khoan.html"><i class="fa-solid fa-user-shield"></i>Quản lý tài khoản và phân quyền</a>
+        <div class="grp" data-roles="Chủ cửa hàng">Thống kê</div>
+        <a class="mi" data-id="bao-cao" data-roles="Chủ cửa hàng" href="bao-cao.html"><i class="fa-solid fa-chart-line"></i>Báo cáo thống kê</a>
+        <div class="foot">
+          <div class="fw-semibold" id="aName"></div>
+          <div class="text-muted2 small mb-2" id="aRole"></div>
+          <button class="btn btn-line btn-sm w-100" id="aLogout"><i class="fa-solid fa-right-from-bracket me-1"></i>Đăng xuất</button>
+        </div>
+      </aside>
+      <div class="main">
+        <header class="top">
+          <button class="btn btn-line btn-sm burger" id="aBurger" aria-label="Mở menu"><i class="fa-solid fa-bars"></i></button>
+          <h1>Nhà cung cấp</h1>
+          <div class="who">
+            <span class="role" id="aRoleTag"></span>
+            <span class="nm" id="aNm"></span>
+            <span class="av" id="aAv" aria-hidden="true"></span>
+          </div>
+        </header>
+        <main class="page" id="page">
+          <div class="card-a d-none" id="noQuyen">
+            <div class="empty"><i class="fa-regular fa-hand"></i>Chức năng này chỉ dành cho Chủ cửa hàng. Tài khoản nhân viên không có quyền truy cập.</div>
+            <div class="text-center"><a class="btn btn-ink" href="index.html">Về trang tổng quan</a></div>
+          </div>
+          <div class="toolbar">
+            <input class="form-control grow" id="q" placeholder="Tìm theo tên hoặc số điện thoại" aria-label="Tìm nhà cung cấp" />
+            <select class="form-select" id="tt" aria-label="Trạng thái">
+              <option value="">Mọi trạng thái</option>
+              <option>Đang hợp tác</option>
+              <option>Ngừng hợp tác</option>
+            </select>
+            <button class="btn btn-son sp" id="add"><i class="fa-solid fa-plus me-1"></i>Thêm nhà cung cấp</button>
+          </div>
+          <div class="tblw">
+            <table class="tbl">
+              <thead>
+                <tr><th>Mã</th><th>Tên nhà cung cấp</th><th>Số điện thoại</th><th>Địa chỉ</th><th>Trạng thái</th><th></th></tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+            <div id="none"><div class="empty d-none"><i class="fa-regular fa-truck-field"></i>Không tìm thấy nhà cung cấp</div></div>
+          </div>
+        </main>
+      </div>
+    </div>
+    <div class="scrim" id="aScrim"></div>
+    <div class="modal fade" id="mNCC" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h5 mb-0"></h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+          </div>
+          <form novalidate>
+            <div class="modal-body">
+              
+              <div class="row g-3">
+            <div class="col-12"><label class="form-label" for="mNCC_ten">Tên nhà cung cấp <span class="text-danger">*</span></label><input class="form-control" id="mNCC_ten" name="ten" type="text" value="" placeholder="" autocomplete="off"><div class="fld-err" data-err="ten" role="alert"></div></div>
+            <div class="col-6"><label class="form-label" for="mNCC_sdt">Số điện thoại <span class="text-danger">*</span></label><input class="form-control" id="mNCC_sdt" name="sdt" type="text" value="" placeholder="" autocomplete="off"><div class="fld-err" data-err="sdt" role="alert"></div></div>
+            <div class="col-6"><label class="form-label" for="mNCC_dc">Địa chỉ <span class="text-danger">*</span></label><input class="form-control" id="mNCC_dc" name="dc" type="text" value="" placeholder="" autocomplete="off"><div class="fld-err" data-err="dc" role="alert"></div></div>
+              </div>
+              <div class="fld-err mt-2" data-err="_" role="alert"></div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-line" data-bs-dismiss="modal">Hủy</button>
+              <button type="submit" class="btn btn-son">Lưu</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="mNgung" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h5 mb-0">Ngừng hợp tác</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+          </div>
+          <div class="modal-body">Ngừng hợp tác với <b class="ten"></b>? Nhà cung cấp này sẽ không còn xuất hiện khi nhập kho. Lịch sử nhập hàng được giữ nguyên.</div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-line" data-bs-dismiss="modal">Không</button>
+            <button type="button" class="btn btn-danger cf-ok">Ngừng hợp tác</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="mLsNhap" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h5 mb-0"></h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+          </div>
+          <div class="modal-body">
+            <div class="tblw">
+              <table class="tbl">
+                <thead><tr><th>Ngày nhập</th><th>Trang phục</th><th>Loại nhập</th><th class="num">Số lượng</th></tr></thead>
+                <tbody id="nhapRows"></tbody>
+              </table>
+            </div>
+            <div class="empty d-none"><i class="fa-regular fa-clock-rotate-left"></i>Chưa có lịch sử nhập hàng</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="mConfirm" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h5 mb-0">Xác nhận</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+          </div>
+          <div class="modal-body cf-body"></div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-line" data-bs-dismiss="modal">Không</button>
+            <button type="button" class="btn btn-son cf-ok">Đồng ý</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="toast-wrap" role="status" aria-live="polite"></div>
+    <div id="tplToast" class="d-none" aria-hidden="true">
+      <div class="toast-hs"><i class="fa-solid"></i><span></span></div>
+    </div>
+    <table class="d-none" aria-hidden="true"><tbody id="tplNCC">
+      <tr>
+        <td class="fw-semibold ma"></td>
+        <td class="ten"></td>
+        <td class="sdt"></td>
+        <td class="dc"></td>
+        <td><span class="pill"></span></td>
+        <td class="act"><button class="btn btn-line btn-sm btn-ls">Lịch sử nhập hàng</button><button class="btn btn-line btn-sm btn-sua">Sửa</button><button class="btn btn-line btn-sm btn-ngung">Ngừng hợp tác</button></td>
+      </tr>
+    </tbody></table>
+    <table class="d-none" aria-hidden="true"><tbody id="tplLsNhap">
+      <tr>
+        <td class="ngay"></td>
+        <td class="tp"></td>
+        <td class="loai"></td>
+        <td class="num sl"></td>
+      </tr>
+    </tbody></table>
+    <script src="../assets/vendor/jquery/jquery.min.js"></script>
+    <script src="../assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/store.js"></script>
+    <script src="../assets/js/rules.js"></script>
+    <script src="../assets/js/ui.js"></script>
+    <script src="../assets/js/admin-ui.js"></script>
+    <script src="../assets/js/pages/ad-nha-cung-cap.js"></script>
+  </body>
+</html>

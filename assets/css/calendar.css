@@ -1,0 +1,207 @@
+/* Lịch chọn ngày dùng cho trang chi tiết và trang đặt thuê */
+/* ---------- Lịch ---------- */
+.cal {
+  --cell: 44px;
+}
+
+.cal-months {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+@media (max-width: 767px) {
+  .cal-months {
+    grid-template-columns: 1fr;
+  }
+  .cal-m + .cal-m {
+    display: none;
+  }
+  .cal.show2 .cal-m + .cal-m {
+    display: block;
+  }
+}
+
+.cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.6rem;
+}
+
+.cal-head .mname {
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.cal-nav {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: #fff;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+}
+
+.cal-nav:disabled {
+  opacity: 0.35;
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+}
+
+.cal-dow {
+  font-size: 0.74rem;
+  text-align: center;
+  color: var(--muted);
+  font-weight: 600;
+  padding: 0.2rem 0;
+}
+
+.cal-day {
+  aspect-ratio: 1/0.92;
+  border: 0;
+  background: #fff;
+  border-radius: 9px;
+  font-weight: 500;
+  font-size: 0.92rem;
+  position: relative;
+  color: var(--ink);
+  padding: 0;
+  border: 1px solid transparent;
+}
+
+.cal-day.ok {
+  background: var(--ok-soft);
+  color: #15614f;
+}
+
+.cal-day.ok:hover {
+  border-color: var(--ok);
+}
+
+.cal-day.full {
+  background: var(--bad-soft);
+  color: #a8483c;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+.cal-day.off {
+  background: transparent;
+  color: #b6b3ce;
+  cursor: not-allowed;
+}
+
+.cal-day.blank {
+  visibility: hidden;
+}
+
+.cal-day.today::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.cal-day.in {
+  background: #ffe3df;
+  color: var(--son-d);
+  border-radius: 0;
+}
+
+.cal-day.start,
+.cal-day.end {
+  background: var(--son);
+  color: #fff;
+  border-radius: 9px;
+}
+
+.cal-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-top: 0.9rem;
+}
+
+.cal-legend i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  margin-right: 0.35rem;
+  vertical-align: -1px;
+}
+
+@media (min-width: 768px) {
+  .cal-m:first-child .next,
+  .cal-m:last-child .prev {
+    visibility: hidden;
+  }
+}
+
+/* lịch */
+.cal-day {
+  transition:
+    transform 0.12s,
+    background 0.12s,
+    box-shadow 0.12s;
+}
+
+.cal-day.ok:hover {
+  transform: scale(1.12);
+  box-shadow: 0 6px 12px -6px rgba(31, 138, 112, 0.7);
+  z-index: 1;
+}
+
+.cal-day.start,
+.cal-day.end {
+  background: var(--son);
+}
+
+.cal-day.in {
+  background: #ffe3da;
+  color: var(--son-d);
+}
+
+.cal-nav {
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+
+.cal-nav:hover:not(:disabled) {
+  background: var(--son-soft);
+  border-color: var(--son);
+}
+
+/* Lịch không bị tràn ở màn 768px */
+.cal-months {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cal-m {
+  min-width: 0;
+}
+
+.cal-grid {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+@media (max-width: 767px) {
+  .cal-months {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

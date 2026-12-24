@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" role="img" aria-label="Ba bộ trang phục treo trên thanh">
+<path d="M10 34H750" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+<g transform="translate(-8 70) scale(0.62)"><path d="M240 -40V30" stroke="#fff" stroke-width="5"/><path d="M240 30Q300 40 300 70H180Q180 40 240 30" fill="none" stroke="#fff" stroke-width="5"/><path d="M205 105Q240 128 275 105L305 135L291 182L297 478L240 488L183 478L189 182L175 135Z" fill="#fff"/>
+<path d="M175 135L128 335L154 344L190 192Z" fill="#ffd9cf"/><path d="M305 135L352 335L326 344L290 192Z" fill="#ffd9cf"/>
+<path d="M196 478H240L236 580H192Z" fill="#f4f1ec"/><path d="M240 478H284L288 580H244Z" fill="#e6e1d8"/>
+<path d="M240 128V488" stroke="#ffd9cf" stroke-width="2"/><path d="M205 105Q240 150 275 105" stroke="#ffc933" stroke-width="4" fill="none"/>
+<circle cx="240" cy="250" r="9" fill="#ffc933"/><circle cx="240" cy="320" r="9" fill="#ffc933"/><circle cx="240" cy="390" r="9" fill="#ffc933"/></g>
+<g transform="translate(222 70) scale(0.62)"><path d="M240 -40V30" stroke="#fff" stroke-width="5"/><path d="M240 30Q300 40 300 70H180Q180 40 240 30" fill="none" stroke="#fff" stroke-width="5"/><path d="M170 120L240 90L310 120L296 175H184Z" fill="#6b4fd8"/><path d="M184 175L196 560H284L296 175Z" fill="#6b4fd8"/>
+<rect x="200" y="60" width="80" height="14" rx="3" fill="#6b4fd8"/><path d="M198 72L240 40L282 72Z" fill="#4b36b0"/><path d="M282 72V110" stroke="#ffc933" stroke-width="4"/><circle cx="282" cy="114" r="6" fill="#ffc933"/>
+<path d="M170 120L120 300M310 120L360 300" stroke="#4b36b0" stroke-width="22" stroke-linecap="round"/><path d="M196 330H284" stroke="#ffc933" stroke-width="5"/></g>
+<g transform="translate(452 70) scale(0.62)"><path d="M240 -40V30" stroke="#fff" stroke-width="5"/><path d="M240 30Q300 40 300 70H180Q180 40 240 30" fill="none" stroke="#fff" stroke-width="5"/><path d="M188 112H292L300 150L424 305L402 345L300 255V525H180V255L78 345L56 305L180 150Z" fill="#17a398"/>
+<path d="M205 112L240 215L275 112" stroke="#ffe08a" stroke-width="5" fill="none"/><path d="M180 255H300" stroke="#ffe08a" stroke-width="14"/>
+<path d="M78 345L180 255M402 345L300 255" stroke="#0f7a71" stroke-width="3"/><path d="M240 215V525" stroke="#0f7a71" stroke-width="2"/>
+<path d="M60 312L90 345M420 312L390 345" stroke="#ffe08a" stroke-width="5"/></g>
+</svg>

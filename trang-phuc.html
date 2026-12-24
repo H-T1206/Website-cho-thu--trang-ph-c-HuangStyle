@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="only light" />
+    <title>Trang phục cho thuê – HuangStyle</title>
+    <meta name="description" content="Tìm và lọc trang phục theo danh mục, kích cỡ, giá và ngày còn trống." />
+    <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/css/fonts.css" />
+    <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="assets/vendor/fa/css/all.min.css" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/pages/trang-phuc.css" />
+  </head>
+  <body>
+    <div id="hdr"></div>
+    <main id="main">
+      <div class="pagehead">
+        <div class="container">
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="index.html">Trang chủ</a></li>
+              <li class="breadcrumb-item active" aria-current="page">Trang phục</li>
+            </ol>
+          </nav>
+          <h1>Trang phục cho thuê</h1>
+        </div>
+      </div>
+      <div class="container py-4">
+        <div class="row g-4">
+          <aside class="col-lg-3">
+            <div class="offcanvas-lg offcanvas-start" tabindex="-1" id="filters" aria-labelledby="filtersT">
+              <div class="offcanvas-header">
+                <h5 class="offcanvas-title" id="filtersT">Bộ lọc</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#filters" aria-label="Đóng"></button>
+              </div>
+              <div class="offcanvas-body d-block">
+                <form class="filter-box" id="fForm" novalidate>
+                  <h4>Danh mục</h4>
+                  <div class="chips" id="fDm">
+                    <label><input type="checkbox" name="dm" value="Áo dài" /><span class="chip">Áo dài</span></label>
+                    <label><input type="checkbox" name="dm" value="Cổ trang" /><span class="chip">Cổ trang</span></label>
+                    <label><input type="checkbox" name="dm" value="Váy cưới" /><span class="chip">Váy cưới</span></label>
+                    <label><input type="checkbox" name="dm" value="Vest" /><span class="chip">Vest</span></label>
+                    <label><input type="checkbox" name="dm" value="Đầm dạ hội" /><span class="chip">Đầm dạ hội</span></label>
+                    <label><input type="checkbox" name="dm" value="Halloween" /><span class="chip">Halloween</span></label>
+                    <label><input type="checkbox" name="dm" value="Trang phục biểu diễn" /><span class="chip">Trang phục biểu diễn</span></label>
+                  </div>
+                  <h4>Kích cỡ</h4>
+                  <div class="chips" id="fSize">
+                    <label><input type="checkbox" name="size" value="S" /><span class="chip">S</span></label>
+                    <label><input type="checkbox" name="size" value="M" /><span class="chip">M</span></label>
+                    <label><input type="checkbox" name="size" value="L" /><span class="chip">L</span></label>
+                    <label><input type="checkbox" name="size" value="XL" /><span class="chip">XL</span></label>
+                  </div>
+                  <h4>Khoảng giá thuê / ngày</h4>
+                  <div class="vstack gap-1" id="fPrice">
+                    <div class="form-check"><input class="form-check-input" type="radio" name="price" id="pr0" value="" /><label class="form-check-label" for="pr0">Tất cả mức giá</label></div>
+                    <div class="form-check"><input class="form-check-input" type="radio" name="price" id="pr1" value="0-150" /><label class="form-check-label" for="pr1">Dưới 150.000đ</label></div>
+                    <div class="form-check"><input class="form-check-input" type="radio" name="price" id="pr2" value="150-200" /><label class="form-check-label" for="pr2">150.000đ – 200.000đ</label></div>
+                    <div class="form-check"><input class="form-check-input" type="radio" name="price" id="pr3" value="200-250" /><label class="form-check-label" for="pr3">200.000đ – 250.000đ</label></div>
+                    <div class="form-check"><input class="form-check-input" type="radio" name="price" id="pr4" value="250-" /><label class="form-check-label" for="pr4">Từ 250.000đ</label></div>
+                  </div>
+                  <h4>Còn trống trong ngày</h4>
+                  <div class="row g-2">
+                    <div class="col-12">
+                      <label class="form-label small" for="fNhan">Ngày nhận</label>
+                      <input class="form-control form-control-sm" type="date" id="fNhan" />
+                    </div>
+                    <div class="col-12">
+                      <label class="form-label small" for="fTra">Ngày trả</label>
+                      <input class="form-control form-control-sm" type="date" id="fTra" />
+                    </div>
+                  </div>
+                  <div class="text-danger small mt-1" id="fErr" role="alert"></div>
+                  <button type="button" class="btn btn-line w-100 mt-3" id="fClear">
+                    <i class="fa-solid fa-xmark me-1"></i>Xóa bộ lọc
+                  </button>
+                </form>
+              </div>
+            </div>
+          </aside>
+          <section class="col-lg-9" aria-live="polite">
+            <div class="d-flex gap-2 mb-3 flex-wrap">
+              <form class="flex-grow-1" id="sForm" role="search" style="min-width: 220px">
+                <div class="input-group">
+                  <input class="form-control" type="search" id="fQ" placeholder="Tìm trang phục theo tên" aria-label="Tìm trang phục theo tên" />
+                  <button class="btn btn-ink" type="submit" aria-label="Tìm"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
+              </form>
+              <button class="btn btn-line d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#filters">
+                <i class="fa-solid fa-sliders me-1"></i>Bộ lọc
+              </button>
+              <select class="form-select w-auto" id="fSort" aria-label="Sắp xếp">
+                <option value="">Mặc định</option>
+                <option value="gia-tang">Giá thuê tăng dần</option>
+                <option value="gia-giam">Giá thuê giảm dần</option>
+                <option value="ten">Tên A–Z</option>
+              </select>
+            </div>
+            <div class="sortbar mb-2">
+              <div class="active-filters" id="active"></div>
+              <div class="text-muted2 small" id="count"></div>
+            </div>
+            <div class="row g-3" id="grid">
+              <!-- Khối báo không có kết quả: ẩn, chỉ hiện khi lọc không ra bộ nào -->
+              <div class="col-12 d-none" id="trong">
+                <div class="empty">
+                  <i class="fa-regular fa-face-frown"></i>
+                  <h3 id="trongTieuDe"></h3>
+                  <p class="mb-3">Thử đổi từ khóa, bớt bộ lọc hoặc chọn khoảng ngày khác.</p>
+                  <button class="btn btn-ink" id="fClear2" type="button">Xóa bộ lọc</button>
+                </div>
+              </div>
+            </div>
+            <div class="text-center mt-4">
+              <button class="btn btn-line d-none" id="more">Xem thêm trang phục</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+    <div id="ftr"></div>
+    <div class="toast-wrap" role="status" aria-live="polite"></div>
+    <div id="tplToast" class="d-none" aria-hidden="true">
+      <div class="toast-hs"><i class="fa-solid"></i><span></span></div>
+    </div>
+    <div id="tplCard" class="d-none" aria-hidden="true">
+      <div class="col-6 col-md-4 col-xl-4">
+        <article class="pcard">
+          <div class="pimg">
+            <img class="img-main" src="" alt="" loading="lazy" />
+            <span class="tagcat"></span>
+            <span class="quick" aria-hidden="true">Xem chi tiết</span>
+          </div>
+          <div class="pbody">
+            <h3><a class="ten" href="#"></a></h3>
+            <div class="sizes" aria-label="Kích cỡ"><span></span></div>
+            <div class="ptag"><b class="gia"></b><small>/ngày</small></div>
+          </div>
+        </article>
+      </div>
+    </div>
+    <!-- Mẫu thẻ lọc đang bật -->
+    <div id="tplTag" class="d-none" aria-hidden="true">
+      <button type="button" class="tagx" data-k=""><span class="chu"></span> <i class="fa-solid fa-xmark" aria-label="Bỏ lọc"></i></button>
+    </div>
+    <script src="assets/vendor/jquery/jquery.min.js"></script>
+    <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/store.js"></script>
+    <script src="assets/js/rules.js"></script>
+    <script src="assets/js/ui.js"></script>
+    <script src="assets/js/pages/trang-phuc.js"></script>
+  </body>
+</html>

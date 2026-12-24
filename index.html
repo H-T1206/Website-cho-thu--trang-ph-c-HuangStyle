@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="only light" />
+    <title>Thuê trang phục theo ngày – HuangStyle</title>
+    <meta name="description" content="HuangStyle cho thuê áo dài, váy cưới, vest, đầm dạ hội, cổ trang, đồ Halloween, đồ biểu diễn." />
+    <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/css/fonts.css" />
+    <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="assets/vendor/fa/css/all.min.css" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/pages/index.css" />
+  </head>
+  <body>
+    <div id="hdr"></div>
+    <main id="main">
+      <section class="hero">
+        <div class="container">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-6">
+              <h1>Thuê trang phục đẹp cho mọi dịp</h1>
+              <p class="lead">
+                Áo dài, váy cưới, vest, đầm dạ hội, cổ trang, đồ Halloween và đồ biểu diễn. Chọn bộ, chọn ngày, đặt cọc
+                online, nhận tại cửa hàng hoặc giao tận nơi.
+              </p>
+              <form class="finder" id="finder" novalidate>
+                <div><label for="fNhan">Ngày nhận</label><input class="form-control" type="date" id="fNhan" /></div>
+                <div><label for="fTra">Ngày trả</label><input class="form-control" type="date" id="fTra" /></div>
+                <button class="btn btn-son" type="submit">
+                  <i class="fa-solid fa-magnifying-glass me-1"></i>Tìm bộ còn trống
+                </button>
+                <div class="invalid-feedback d-block text-danger small" id="fErr" style="grid-column: 1/-1"></div>
+              </form>
+              <div class="pills">
+                <span><i class="fa-solid fa-truck-fast"></i>Giao tận nơi</span>
+                <span><i class="fa-solid fa-rotate-left"></i>Hoàn cọc đến 100%</span>
+                <span><i class="fa-solid fa-shirt"></i>Giặt là sau mỗi lần thuê</span>
+              </div>
+            </div>
+            <div class="col-lg-6 d-none d-md-block">
+              <div id="heroSlide" class="carousel slide hero-slide" data-bs-ride="carousel" data-bs-interval="4000" aria-label="Trang phục nổi bật">
+                <div class="carousel-inner" id="heroItems"></div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#heroSlide" data-bs-slide="prev" aria-label="Trước">
+                  <span class="carousel-control-prev-icon"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#heroSlide" data-bs-slide="next" aria-label="Sau">
+                  <span class="carousel-control-next-icon"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="marquee" aria-hidden="true">
+        <div class="track" id="marq">
+          <span>Áo dài</span>
+          <span>Cổ trang</span>
+          <span>Váy cưới</span>
+          <span>Vest</span>
+          <span>Đầm dạ hội</span>
+          <span>Halloween</span>
+          <span>Trang phục biểu diễn</span>
+        </div>
+      </div>
+
+      <section class="section pb-0">
+        <div class="container">
+          <h2 class="section-title">Bạn cần trang phục cho dịp nào?</h2>
+          <p class="section-sub">Bảy nhóm trang phục, mỗi bộ có nhiều kích cỡ từ S đến XL.</p>
+          <div class="row g-3" id="cats">
+            <div class="col-6 col-lg-3">
+              <a class="cat-tile" style="--cbg: #ffece7; --cfg: #d23a1c" href="trang-phuc.html?dm=%C3%81o%20d%C3%A0i">
+                <span class="ic" style="background: #ffece7; color: #d23a1c"><i class="fa-solid fa-person-dress"></i></span>
+                <span>
+                  <h3>Áo dài</h3>
+                  <small class="cat-count" data-dm="Áo dài">0 bộ</small>
+                </span>
+              </a>
+            </div>
+            <div class="col-6 col-lg-3">
+              <a class="cat-tile" style="--cbg: #fff6dc; --cfg: #a87500" href="trang-phuc.html?dm=C%E1%BB%95%20trang">
+                <span class="ic" style="background: #fff6dc; color: #a87500"><i class="fa-solid fa-scroll"></i></span>
+                <span>
+                  <h3>Cổ trang</h3>
+                  <small class="cat-count" data-dm="Cổ trang">0 bộ</small>
+                </span>
+              </a>
+            </div>
+            <div class="col-6 col-lg-3">
+              <a class="cat-tile" style="--cbg: #fdeaf2; --cfg: #d6336c" href="trang-phuc.html?dm=V%C3%A1y%20c%C6%B0%E1%BB%9Bi">
+                <span class="ic" style="background: #fdeaf2; color: #d6336c"><i class="fa-solid fa-ring"></i></span>
+                <span>
+                  <h3>Váy cưới</h3>
+                  <small class="cat-count" data-dm="Váy cưới">0 bộ</small>
+                </span>
+              </a>
+            </div>
+            <div class="col-6 col-lg-3">
+              <a class="cat-tile" style="--cbg: #e6effb; --cfg: #2f6fbf" href="trang-phuc.html?dm=Vest">
+                <span class="ic" style="background: #e6effb; color: #2f6fbf"><i class="fa-solid fa-user-tie"></i></span>
+                <span>
+                  <h3>Vest</h3>
+                  <small class="cat-count" data-dm="Vest">0 bộ</small>
+                </span>
+              </a>
+            </div>
+            <div class="col-6 col-lg-3">
+              <a class="cat-tile" style="--cbg: #efecff; --cfg: #5b4bdb" href="trang-phuc.html?dm=%C4%90%E1%BA%A7m%20d%E1%BA%A1%20h%E1%BB%99i">
+                <span class="ic" style="background: #efecff; color: #5b4bdb"><i class="fa-solid fa-gem"></i></span>
+                <span>
+                  <h3>Đầm dạ hội</h3>
+                  <small class="cat-count" data-dm="Đầm dạ hội">0 bộ</small>
+                </span>
+              </a>
+            </div>
+            <div class="col-6 col-lg-3">
+              <a class="cat-tile" style="--cbg: #e8f6f2; --cfg: #12806a" href="trang-phuc.html?dm=Halloween">
+                <span class="ic" style="background: #e8f6f2; color: #12806a"><i class="fa-solid fa-mask"></i></span>
+                <span>
+                  <h3>Halloween</h3>
+                  <small class="cat-count" data-dm="Halloween">0 bộ</small>
+                </span>
+              </a>
+            </div>
+            <div class="col-6 col-lg-3">
+              <a class="cat-tile" style="--cbg: #fff0e0; --cfg: #c76a00" href="trang-phuc.html?dm=Trang%20ph%E1%BB%A5c%20bi%E1%BB%83u%20di%E1%BB%85n">
+                <span class="ic" style="background: #fff0e0; color: #c76a00"><i class="fa-solid fa-masks-theater"></i></span>
+                <span>
+                  <h3>Trang phục biểu diễn</h3>
+                  <small class="cat-count" data-dm="Trang phục biểu diễn">0 bộ</small>
+                </span>
+              </a>
+            </div>
+            <div class="col-6 col-lg-3">
+              <a class="cat-tile all" href="trang-phuc.html">
+                <span class="ic"><i class="fa-solid fa-arrow-right"></i></span>
+                <span>
+                  <h3>Xem tất cả</h3>
+                  <small id="countAll">0 trang phục</small>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-3">
+            <div>
+              <h2 class="section-title mb-1">Được thuê nhiều nhất</h2>
+              <p class="text-muted2 mb-0">Giá tính theo ngày, đã gồm giặt là sau mỗi lần thuê.</p>
+            </div>
+          </div>
+          <div class="row g-3" id="featured"></div>
+        </div>
+      </section>
+
+      <section class="section pt-0" id="cach-thue">
+        <div class="container">
+          <h2 class="section-title">Thuê trong bốn bước</h2>
+          <p class="section-sub">Không cần đến cửa hàng để chọn bộ và giữ lịch.</p>
+          <ol class="steps">
+            <li>
+              <h3>Chọn bộ và ngày</h3>
+              <p>Xem lịch trống của từng bộ, chọn ngày nhận và ngày trả (tối đa 7 ngày, đặt trước tối đa 60 ngày).</p>
+            </li>
+            <li>
+              <h3>Gửi đơn thuê</h3>
+              <p>Chọn kích cỡ, nhận tại cửa hàng hoặc giao tận nơi. Cửa hàng sẽ xác nhận đơn của bạn.</p>
+            </li>
+            <li>
+              <h3>Đặt cọc trong 24 giờ</h3>
+              <p>Sau khi đơn được xác nhận, quét mã chuyển cọc 30% giá trị bộ đồ. Quá 24 giờ đơn sẽ tự hủy.</p>
+            </li>
+            <li>
+              <h3>Nhận đồ và trả đồ</h3>
+              <p>Nhận đồ đúng ngày, trả đúng hạn để được hoàn cọc đầy đủ.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section pt-0" id="chinh-sach">
+        <div class="container">
+          <div class="policy">
+            <div class="row g-4">
+              <div class="col-lg-4">
+                <h2 class="mb-2">Chính sách rõ ràng</h2>
+                <p>Mọi khoản tiền được hiển thị trước khi bạn gửi đơn.</p>
+              </div>
+              <div class="col-lg-8">
+                <div class="row g-4">
+                  <div class="col-md-6 pill">
+                    <i class="fa-solid fa-tags"></i>
+                    <div>
+                      <b>Giá thuê theo ngày</b>
+                      <p>3 ngày đầu tính giá đầy đủ, từ ngày thứ 4 giảm còn 70%.</p>
+                    </div>
+                  </div>
+                  <div class="col-md-6 pill">
+                    <i class="fa-solid fa-vault"></i>
+                    <div>
+                      <b>Tiền cọc 30%</b>
+                      <p>Bằng 30% giá trị bộ đồ, hoàn lại khi trả đúng hạn, trừ phí hư hỏng nếu có.</p>
+                    </div>
+                  </div>
+                  <div class="col-md-6 pill">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    <div>
+                      <b>Hủy đơn hoàn cọc</b>
+                      <p>
+                        Hủy trước ngày nhận từ 3 ngày: hoàn 100%. Trước 1–2 ngày: hoàn 50%. Trong ngày nhận: không hoàn.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="col-md-6 pill">
+                    <i class="fa-solid fa-clock"></i>
+                    <div>
+                      <b>Trả muộn</b>
+                      <p>Mỗi ngày trả muộn tính bằng 50% giá thuê một ngày.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <div id="ftr"></div>
+    <div class="toast-wrap" role="status" aria-live="polite"></div>
+    <div id="tplToast" class="d-none" aria-hidden="true">
+      <div class="toast-hs"><i class="fa-solid"></i><span></span></div>
+    </div>
+    <div id="tplHeroGroup" class="d-none" aria-hidden="true">
+      <div class="carousel-item"><div class="hb-row"></div></div>
+    </div>
+    <div id="tplHeroItem" class="d-none" aria-hidden="true">
+      <a class="hb-item" href="#">
+        <img class="hs-img" alt="" />
+        <div class="hs-cap"><strong class="hs-ten"></strong><span class="hs-gia"></span></div>
+      </a>
+    </div>
+    <div id="tplCard" class="d-none" aria-hidden="true">
+      <div class="col-6 col-lg-3">
+        <article class="pcard">
+          <div class="pimg">
+            <img class="img-main" src="" alt="" loading="lazy" />
+            <span class="tagcat"></span>
+            <span class="quick" aria-hidden="true">Xem chi tiết</span>
+          </div>
+          <div class="pbody">
+            <h3><a class="ten" href="#"></a></h3>
+            <div class="sizes" aria-label="Kích cỡ"><span></span></div>
+            <div class="ptag"><b class="gia"></b><small>/ngày</small></div>
+          </div>
+        </article>
+      </div>
+    </div>
+    <script src="assets/vendor/jquery/jquery.min.js"></script>
+    <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/store.js"></script>
+    <script src="assets/js/rules.js"></script>
+    <script src="assets/js/ui.js"></script>
+    <script src="assets/js/pages/index.js"></script>
+  </body>
+</html>

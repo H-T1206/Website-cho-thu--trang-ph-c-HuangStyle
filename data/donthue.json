@@ -1,0 +1,402 @@
+[
+ {
+  "maDon": "D001",
+  "maKH": "KH01",
+  "maTP": "TP03",
+  "kichCo": "M",
+  "hinhThucNhan": "Nhận tại cửa hàng",
+  "trangThai": "Chờ xác nhận",
+  "maTKXuLy": null,
+  "ghiChuNoiBo": "",
+  "_off": [
+   -1,
+   10,
+   12
+  ],
+  "tienThue": 750000
+ },
+ {
+  "maDon": "D002",
+  "maKH": "KH01",
+  "maTP": "TP05",
+  "kichCo": "L",
+  "hinhThucNhan": "Nhận tại cửa hàng",
+  "trangThai": "Đã xác nhận",
+  "maTKXuLy": "TK02",
+  "ghiChuNoiBo": "",
+  "_off": [
+   -1,
+   8,
+   10
+  ],
+  "tienThue": 660000
+ },
+ {
+  "maDon": "D003",
+  "maKH": "KH01",
+  "maTP": "TP07",
+  "kichCo": "M",
+  "hinhThucNhan": "Giao tận nơi",
+  "trangThai": "Đã đặt cọc",
+  "maTKXuLy": "TK02",
+  "ghiChuNoiBo": "",
+  "_off": [
+   -3,
+   5,
+   7
+  ],
+  "tienThue": 690000
+ },
+ {
+  "maDon": "D004",
+  "maKH": "KH01",
+  "maTP": "TP09",
+  "kichCo": "S",
+  "hinhThucNhan": "Nhận tại cửa hàng",
+  "trangThai": "Đang thuê",
+  "maTKXuLy": "TK02",
+  "ghiChuNoiBo": "",
+  "_off": [
+   -5,
+   -1,
+   1
+  ],
+  "tienThue": 480000
+ },
+ {
+  "maDon": "D005",
+  "maKH": "KH01",
+  "maTP": "TP02",
+  "kichCo": "L",
+  "hinhThucNhan": "Nhận tại cửa hàng",
+  "trangThai": "Quá hạn",
+  "maTKXuLy": "TK02",
+  "ghiChuNoiBo": "",
+  "_off": [
+   -12,
+   -6,
+   -3
+  ],
+  "tienThue": 555000
+ },
+ {
+  "maDon": "D006",
+  "maKH": "KH01",
+  "maTP": "TP14",
+  "kichCo": "L",
+  "hinhThucNhan": "Nhận tại cửa hàng",
+  "trangThai": "Đã trả",
+  "maTKXuLy": "TK02",
+  "ghiChuNoiBo": "",
+  "_off": [
+   -14,
+   -9,
+   -7
+  ],
+  "tienThue": 630000
+ },
+ {
+  "maDon": "D007",
+  "maKH": "KH01",
+  "maTP": "TP10",
+  "kichCo": "M",
+  "hinhThucNhan": "Nhận tại cửa hàng",
+  "trangThai": "Hoàn tất",
+  "maTKXuLy": "TK02",
+  "ghiChuNoiBo": "",
+  "_off": [
+   -30,
+   -25,
+   -23
+  ],
+  "tienThue": 570000
+ },
+ {
+  "maDon": "D008",
+  "maKH": "KH01",
+  "maTP": "TP13",
+  "kichCo": "S",
+  "hinhThucNhan": "Nhận tại cửa hàng",
+  "trangThai": "Đã hủy",
+  "maTKXuLy": "TK02",
+  "ghiChuNoiBo": "",
+  "_off": [
+   -8,
+   -3,
+   -1
+  ],
+  "tienThue": 600000
+ },
+ {
+  "maDon": "D009",
+  "maKH": "KH01",
+  "maTP": "TP12",
+  "kichCo": "L",
+  "hinhThucNhan": "Nhận tại cửa hàng",
+  "trangThai": "Đã hủy",
+  "maTKXuLy": "TK02",
+  "ghiChuNoiBo": "",
+  "_off": [
+   -6,
+   -4,
+   -2
+  ],
+  "tienThue": 420000
+ },
+ {
+  "maDon": "D010",
+  "maKH": "KH02",
+  "maTP": "TP01",
+  "kichCo": "M",
+  "hinhThucNhan": "Nhận tại cửa hàng",
+  "trangThai": "Đã đặt cọc",
+  "maTKXuLy": "TK02",
+  "ghiChuNoiBo": "",
+  "_off": [
+   -2,
+   3,
+   6
+  ],
+  "tienThue": 666000
+ },
+ {
+  "maDon": "D011",
+  "maKH": "KH04",
+  "maTP": "TP04",
+  "kichCo": "L",
+  "hinhThucNhan": "Nhận tại cửa hàng",
+  "trangThai": "Đã đặt cọc",
+  "maTKXuLy": "TK02",
+  "ghiChuNoiBo": "",
+  "_off": [
+   -2,
+   4,
+   7
+  ],
+  "tienThue": 1036000
+ },
+ {
+  "maDon": "D012",
+  "maKH": "KH02",
+  "maTP": "TP15",
+  "kichCo": "M",
+  "hinhThucNhan": "Nhận tại cửa hàng",
+  "trangThai": "Đã xác nhận",
+  "maTKXuLy": "TK02",
+  "ghiChuNoiBo": "",
+  "_off": [
+   -1,
+   12,
+   14
+  ],
+  "tienThue": 780000
+ },
+ {
+  "maDon": "D013",
+  "maKH": "KH04",
+  "maTP": "TP09",
+  "kichCo": "M",
+  "hinhThucNhan": "Nhận tại cửa hàng",
+  "trangThai": "Chờ xác nhận",
+  "maTKXuLy": null,
+  "ghiChuNoiBo": "",
+  "_off": [
+   -1,
+   5,
+   6
+  ],
+  "tienThue": 320000
+ },
+ {
+  "maDon": "D014",
+  "maKH": "KH02",
+  "maTP": "TP09",
+  "kichCo": "L",
+  "hinhThucNhan": "Nhận tại cửa hàng",
+  "trangThai": "Đã đặt cọc",
+  "maTKXuLy": "TK02",
+  "ghiChuNoiBo": "",
+  "_off": [
+   -3,
+   6,
+   9
+  ],
+  "tienThue": 592000
+ },
+ {
+  "maDon": "D015",
+  "maKH": "KH04",
+  "maTP": "TP09",
+  "kichCo": "S",
+  "hinhThucNhan": "Nhận tại cửa hàng",
+  "trangThai": "Đã đặt cọc",
+  "maTKXuLy": "TK02",
+  "ghiChuNoiBo": "",
+  "_off": [
+   -3,
+   4,
+   5
+  ],
+  "tienThue": 320000
+ },
+ {
+  "maDon": "D016",
+  "maKH": "KH02",
+  "maTP": "TP03",
+  "kichCo": "M",
+  "hinhThucNhan": "Nhận tại cửa hàng",
+  "trangThai": "Hoàn tất",
+  "maTKXuLy": "TK01",
+  "ghiChuNoiBo": "",
+  "_off": [
+   -100,
+   -95,
+   -93
+  ],
+  "tienThue": 750000
+ },
+ {
+  "maDon": "D017",
+  "maKH": "KH03",
+  "maTP": "TP01",
+  "kichCo": "M",
+  "hinhThucNhan": "Nhận tại cửa hàng",
+  "trangThai": "Hoàn tất",
+  "maTKXuLy": "TK02",
+  "ghiChuNoiBo": "",
+  "_off": [
+   -80,
+   -75,
+   -72
+  ],
+  "tienThue": 666000
+ },
+ {
+  "maDon": "D018",
+  "maKH": "KH04",
+  "maTP": "TP07",
+  "kichCo": "M",
+  "hinhThucNhan": "Giao tận nơi",
+  "trangThai": "Hoàn tất",
+  "maTKXuLy": "TK02",
+  "ghiChuNoiBo": "",
+  "_off": [
+   -70,
+   -65,
+   -62
+  ],
+  "tienThue": 851000
+ },
+ {
+  "maDon": "D019",
+  "maKH": "KH02",
+  "maTP": "TP09",
+  "kichCo": "S",
+  "hinhThucNhan": "Nhận tại cửa hàng",
+  "trangThai": "Hoàn tất",
+  "maTKXuLy": "TK02",
+  "ghiChuNoiBo": "",
+  "_off": [
+   -60,
+   -55,
+   -53
+  ],
+  "tienThue": 480000
+ },
+ {
+  "maDon": "D020",
+  "maKH": "KH03",
+  "maTP": "TP03",
+  "kichCo": "L",
+  "hinhThucNhan": "Nhận tại cửa hàng",
+  "trangThai": "Hoàn tất",
+  "maTKXuLy": "TK02",
+  "ghiChuNoiBo": "",
+  "_off": [
+   -50,
+   -44,
+   -42
+  ],
+  "tienThue": 750000
+ },
+ {
+  "maDon": "D021",
+  "maKH": "KH04",
+  "maTP": "TP14",
+  "kichCo": "M",
+  "hinhThucNhan": "Nhận tại cửa hàng",
+  "trangThai": "Hoàn tất",
+  "maTKXuLy": "TK01",
+  "ghiChuNoiBo": "",
+  "_off": [
+   -45,
+   -40,
+   -38
+  ],
+  "tienThue": 630000
+ },
+ {
+  "maDon": "D022",
+  "maKH": "KH02",
+  "maTP": "TP01",
+  "kichCo": "L",
+  "hinhThucNhan": "Nhận tại cửa hàng",
+  "trangThai": "Hoàn tất",
+  "maTKXuLy": "TK02",
+  "ghiChuNoiBo": "",
+  "_off": [
+   -35,
+   -30,
+   -27
+  ],
+  "tienThue": 666000
+ },
+ {
+  "maDon": "D023",
+  "maKH": "KH03",
+  "maTP": "TP05",
+  "kichCo": "M",
+  "hinhThucNhan": "Nhận tại cửa hàng",
+  "trangThai": "Đã hủy",
+  "maTKXuLy": "TK02",
+  "ghiChuNoiBo": "",
+  "_off": [
+   -20,
+   -16,
+   -14
+  ],
+  "tienThue": 660000
+ },
+ {
+  "maDon": "D024",
+  "maKH": "KH04",
+  "maTP": "TP03",
+  "kichCo": "S",
+  "hinhThucNhan": "Nhận tại cửa hàng",
+  "trangThai": "Hoàn tất",
+  "maTKXuLy": "TK02",
+  "ghiChuNoiBo": "",
+  "_off": [
+   -18,
+   -12,
+   -10
+  ],
+  "tienThue": 750000
+ },
+ {
+  "maDon": "D025",
+  "maKH": "KH02",
+  "maTP": "TP07",
+  "kichCo": "L",
+  "hinhThucNhan": "Nhận tại cửa hàng",
+  "trangThai": "Hoàn tất",
+  "maTKXuLy": "TK02",
+  "ghiChuNoiBo": "",
+  "_off": [
+   -15,
+   -11,
+   -9
+  ],
+  "tienThue": 690000
+ }
+]

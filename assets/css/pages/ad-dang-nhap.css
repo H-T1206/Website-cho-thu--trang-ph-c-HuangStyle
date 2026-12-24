@@ -1,0 +1,60 @@
+/* Kiểu riêng của trang quản trị ad-dang-nhap */
+/* ---------- Cổng quản trị ---------- */
+body.admin-login {
+  background: var(--ink);
+  color: #fff;
+  align-items: center;
+  justify-content: center;
+}
+
+.alogin {
+  width: 100%;
+  max-width: 420px;
+  margin: auto;
+  padding: 1.5rem;
+}
+
+.alogin .box {
+  background: #fff;
+  color: var(--ink);
+  border-radius: 18px;
+  padding: 2rem;
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.6);
+}
+
+.alogin .brand {
+  color: #fff !important;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+}
+
+.alogin .tagadmin {
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+  background: var(--gold-soft);
+  color: #8f6620;
+  border-radius: 999px;
+  padding: 0.15rem 0.7rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* đăng nhập quản trị sáng */
+body.admin-login {
+  background: linear-gradient(120deg, #fff3ea 0%, #ffe6ee 46%, #ece8ff 100%);
+  color: var(--ink);
+}
+
+.alogin .brand {
+  color: var(--ink) !important;
+}
+
+.alogin .box {
+  box-shadow: 0 30px 60px -30px rgba(37, 40, 80, 0.4);
+}
+
+.alogin .tagadmin {
+  background: var(--indigo-soft);
+  color: var(--indigo);
+}

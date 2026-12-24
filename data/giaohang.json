@@ -1,0 +1,16 @@
+[
+ {
+  "maGH": "GH003",
+  "maDon": "D003",
+  "diaChiGiao": "12 Ngõ 45 Nguyễn Trãi, Thanh Xuân, Hà Nội",
+  "soDienThoaiNhan": "0912345678",
+  "phiGiao": 30000
+ },
+ {
+  "maGH": "GH018",
+  "maDon": "D018",
+  "diaChiGiao": "8 Phố Huế, Hai Bà Trưng, Hà Nội",
+  "soDienThoaiNhan": "0987654321",
+  "phiGiao": 30000
+ }
+]

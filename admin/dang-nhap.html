@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="only light" />
+    <title>Đăng nhập quản trị – HuangStyle</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../assets/css/fonts.css" />
+    <link rel="stylesheet" href="../assets/vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="../assets/vendor/fa/css/all.min.css" />
+    <link rel="stylesheet" href="../assets/css/style.css" />
+    <link rel="stylesheet" href="../assets/css/pages/ad-dang-nhap.css" />
+  </head>
+  <body class="admin-login">
+    <main class="alogin" id="main">
+      <span class="brand">
+        <img src="../assets/img/logo.svg" alt="" />
+        <span>Huang<b>Style</b></span>
+      </span>
+      <div class="box">
+        <span class="tagadmin mb-2"><i class="fa-solid fa-lock"></i>Dành cho nhân viên và chủ cửa hàng</span>
+        <h1 class="h3 mb-3">Đăng nhập quản trị</h1>
+        <div id="err" class="notice bad mb-3 d-none" role="alert">
+          <i class="fa-solid fa-circle-exclamation"></i>
+          <div></div>
+        </div>
+        <form id="f" novalidate>
+          <div class="mb-3">
+            <label class="form-label" for="u">Tên đăng nhập</label>
+            <input class="form-control" id="u" autocomplete="username" autofocus />
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="p">Mật khẩu</label>
+            <div class="input-group">
+              <input class="form-control" type="password" id="p" autocomplete="current-password" />
+              <button class="btn btn-line" type="button" id="eye" aria-label="Hiện mật khẩu">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+          </div>
+          <button class="btn btn-ink btn-lg w-100" type="submit">Đăng nhập</button>
+        </form>
+      </div>
+    </main>
+    <script src="../assets/vendor/jquery/jquery.min.js"></script>
+    <script src="../assets/js/store.js"></script>
+    <script src="../assets/js/rules.js"></script>
+    <script src="../assets/js/ui.js"></script>
+    <script src="../assets/js/pages/admin-dang-nhap.js"></script>
+  </body>
+</html>

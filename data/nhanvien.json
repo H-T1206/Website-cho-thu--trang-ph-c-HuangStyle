@@ -1,0 +1,20 @@
+[
+ {
+  "maNV": "NV01",
+  "maTK": "TK01",
+  "hoTen": "Trịnh Việt Hoàng",
+  "soDienThoai": "0901000001",
+  "diaChi": "Hà Nội",
+  "ngayVaoLam": "2024-01-10",
+  "trangThai": "Đang làm"
+ },
+ {
+  "maNV": "NV02",
+  "maTK": "TK02",
+  "hoTen": "Đỗ Văn Minh",
+  "soDienThoai": "0901000002",
+  "diaChi": "Hà Nội",
+  "ngayVaoLam": "2025-03-01",
+  "trangThai": "Đang làm"
+ }
+]

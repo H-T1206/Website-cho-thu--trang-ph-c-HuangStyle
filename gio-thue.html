@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="only light" />
+    <title>Giỏ thuê – HuangStyle</title>
+    <meta name="description" content="Xem lại các bộ trang phục đã chọn và đặt thuê một lượt." />
+    <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/css/fonts.css" />
+    <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="assets/vendor/fa/css/all.min.css" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/pages/gio-thue.css" />
+  </head>
+  <body>
+    <div id="hdr"></div>
+    <main id="main">
+      <div class="pagehead">
+        <div class="container">
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="index.html">Trang chủ</a></li>
+              <li class="breadcrumb-item"><a href="trang-phuc.html">Trang phục</a></li>
+              <li class="breadcrumb-item active" aria-current="page">Giỏ thuê</li>
+            </ol>
+          </nav>
+          <h1>Giỏ thuê</h1>
+        </div>
+      </div>
+      <div class="container py-4" id="page">
+        <!-- Ba trạng thái của trang: bị hạn chế thuê / giỏ trống / có bộ trong giỏ. JS chỉ bật một khối. -->
+        <div class="empty d-none" id="blkHanChe">
+          <i class="fa-solid fa-ban"></i>
+          <h3>Tài khoản của bạn đang bị hạn chế thuê</h3>
+          <p>Bạn vẫn xem được trang phục và đơn cũ. Hãy liên hệ cửa hàng để được hỗ trợ.</p>
+          <a class="btn btn-ink" href="trang-phuc.html">Về danh sách trang phục</a>
+        </div>
+
+        <div class="empty d-none" id="blkTrong">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <h3>Giỏ thuê đang trống</h3>
+          <p>Chọn trang phục, chọn ngày rồi bấm "Thêm vào giỏ" để gom nhiều bộ và đặt một lượt.</p>
+          <a class="btn btn-son" href="trang-phuc.html">Xem trang phục</a>
+        </div>
+
+        <div class="row g-4 d-none" id="blkGio">
+          <div class="col-lg-8">
+            <h2 class="h5 mb-3">Các bộ đã chọn (<span id="soBo"></span>)</h2>
+            <!-- Khung chứa các bộ trong giỏ: JS xóa trống rồi thêm lại mỗi khi giỏ thay đổi -->
+            <div id="dsGio"></div>
+            <div class="notice info" id="ghiChu">
+              <i class="fa-solid fa-circle-info"></i>
+              <div>
+                Mỗi bộ trang phục là <b>một đơn riêng</b><span id="ghiChuPhi"></span>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="card-plain sticky-sum">
+              <h2>Đặt thuê</h2>
+              <div class="opts row g-2">
+                <div class="col-12">
+                  <input type="radio" name="hinh" id="h1" value="Nhận tại cửa hàng" checked />
+                  <label class="opt" for="h1">
+                    <b><i class="fa-solid fa-store me-2"></i>Nhận tại cửa hàng</b>
+                    <div class="small text-muted2">Miễn phí · 8:00–21:00 hằng ngày</div>
+                  </label>
+                </div>
+                <div class="col-12">
+                  <input type="radio" name="hinh" id="h2" value="Giao tận nơi" />
+                  <label class="opt" for="h2">
+                    <b><i class="fa-solid fa-truck-fast me-2"></i>Giao tận nơi</b>
+                    <div class="small text-muted2" id="phiMoiDon"></div>
+                  </label>
+                </div>
+              </div>
+              <div id="giao" class="d-none mt-3">
+                <div class="mb-3">
+                  <label class="form-label" for="dc">Địa chỉ giao hàng</label>
+                  <input class="form-control" id="dc" autocomplete="street-address" placeholder="Số nhà, đường, phường, quận" />
+                  <div class="invalid-feedback"></div>
+                </div>
+                <div>
+                  <label class="form-label" for="sdt">Số điện thoại người nhận</label>
+                  <input class="form-control" id="sdt" inputmode="tel" autocomplete="tel" />
+                  <div class="invalid-feedback"></div>
+                </div>
+              </div>
+              <div class="mt-3" id="sum">
+                <div class="sum-line"><span class="k">Số đơn sẽ tạo</span><span id="sDon"></span></div>
+                <div class="sum-line"><span class="k">Tiền thuê</span><span id="sThue"></span></div>
+                <div class="sum-line"><span class="k">Phí giao</span><span id="sPhi"></span></div>
+                <div class="sum-line total"><span class="k">Thanh toán khi nhận</span><span id="sTong"></span></div>
+                <div class="sum-line">
+                  <span class="k">Tiền cọc tổng cộng<br /><small>Chuyển riêng theo từng đơn, sau khi cửa hàng xác nhận</small></span>
+                  <span id="sCoc"></span>
+                </div>
+              </div>
+              <div class="text-danger small my-2" id="eTop" role="alert"></div>
+              <button class="btn btn-son btn-lg w-100" id="btnOrder" type="button">Đặt thuê</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <div id="ftr"></div>
+    <div class="toast-wrap" role="status" aria-live="polite"></div>
+    <div id="tplToast" class="d-none" aria-hidden="true">
+      <div class="toast-hs"><i class="fa-solid"></i><span></span></div>
+    </div>
+    <!-- Mẫu một bộ trong giỏ -->
+    <div id="tplItem" class="d-none" aria-hidden="true">
+      <div class="card-plain citem mb-3">
+        <img class="anh" src="" alt="" />
+        <div class="cinfo">
+          <a class="fw-semibold text-body ten" href="#"></a>
+          <div class="text-muted2 small thongtin"></div>
+          <div class="small mt-1 tien">Tiền thuê <b class="thue"></b> · Tiền cọc <b class="coc"></b></div>
+          <div class="text-danger small mt-1 loi"><i class="fa-solid fa-circle-xmark me-1"></i><span class="loi-chu"></span></div>
+        </div>
+        <div class="cside">
+          <button type="button" class="btn btn-line btn-sm xoa"><i class="fa-regular fa-trash-can me-1"></i>Xóa</button>
+        </div>
+      </div>
+    </div>
+    <script src="assets/vendor/jquery/jquery.min.js"></script>
+    <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/store.js"></script>
+    <script src="assets/js/rules.js"></script>
+    <script src="assets/js/ui.js"></script>
+    <script src="assets/js/pages/gio-thue.js"></script>
+  </body>
+</html>

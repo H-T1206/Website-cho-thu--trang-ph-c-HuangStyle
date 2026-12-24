@@ -1,0 +1,202 @@
+[
+ {
+  "maDC": "DC001",
+  "maDon": "D001",
+  "tienCoc": 1350000,
+  "_hanGio": null,
+  "daBaoChuyenCoc": false,
+  "tienHoanCoc": 0
+ },
+ {
+  "maDC": "DC002",
+  "maDon": "D002",
+  "tienCoc": 1140000,
+  "_hanGio": 20,
+  "daBaoChuyenCoc": false,
+  "tienHoanCoc": 0
+ },
+ {
+  "maDC": "DC003",
+  "maDon": "D003",
+  "tienCoc": 1080000,
+  "_hanGio": null,
+  "daBaoChuyenCoc": true,
+  "tienHoanCoc": 0
+ },
+ {
+  "maDC": "DC004",
+  "maDon": "D004",
+  "tienCoc": 600000,
+  "_hanGio": null,
+  "daBaoChuyenCoc": true,
+  "tienHoanCoc": 0
+ },
+ {
+  "maDC": "DC005",
+  "maDon": "D005",
+  "tienCoc": 720000,
+  "_hanGio": null,
+  "daBaoChuyenCoc": true,
+  "tienHoanCoc": 0
+ },
+ {
+  "maDC": "DC006",
+  "maDon": "D006",
+  "tienCoc": 1050000,
+  "_hanGio": null,
+  "daBaoChuyenCoc": true,
+  "tienHoanCoc": 0
+ },
+ {
+  "maDC": "DC007",
+  "maDon": "D007",
+  "tienCoc": 780000,
+  "_hanGio": null,
+  "daBaoChuyenCoc": true,
+  "tienHoanCoc": 730000
+ },
+ {
+  "maDC": "DC008",
+  "maDon": "D008",
+  "tienCoc": 840000,
+  "_hanGio": null,
+  "daBaoChuyenCoc": true,
+  "tienHoanCoc": 840000
+ },
+ {
+  "maDC": "DC009",
+  "maDon": "D009",
+  "tienCoc": 540000,
+  "_hanGio": -30,
+  "daBaoChuyenCoc": false,
+  "tienHoanCoc": 0
+ },
+ {
+  "maDC": "DC010",
+  "maDon": "D010",
+  "tienCoc": 900000,
+  "_hanGio": null,
+  "daBaoChuyenCoc": true,
+  "tienHoanCoc": 0
+ },
+ {
+  "maDC": "DC011",
+  "maDon": "D011",
+  "tienCoc": 1500000,
+  "_hanGio": null,
+  "daBaoChuyenCoc": true,
+  "tienHoanCoc": 0
+ },
+ {
+  "maDC": "DC012",
+  "maDon": "D012",
+  "tienCoc": 1440000,
+  "_hanGio": 10,
+  "daBaoChuyenCoc": false,
+  "tienHoanCoc": 0
+ },
+ {
+  "maDC": "DC013",
+  "maDon": "D013",
+  "tienCoc": 600000,
+  "_hanGio": null,
+  "daBaoChuyenCoc": false,
+  "tienHoanCoc": 0
+ },
+ {
+  "maDC": "DC014",
+  "maDon": "D014",
+  "tienCoc": 600000,
+  "_hanGio": null,
+  "daBaoChuyenCoc": true,
+  "tienHoanCoc": 0
+ },
+ {
+  "maDC": "DC015",
+  "maDon": "D015",
+  "tienCoc": 600000,
+  "_hanGio": null,
+  "daBaoChuyenCoc": true,
+  "tienHoanCoc": 0
+ },
+ {
+  "maDC": "DC016",
+  "maDon": "D016",
+  "tienCoc": 1350000,
+  "_hanGio": null,
+  "daBaoChuyenCoc": true,
+  "tienHoanCoc": 1350000
+ },
+ {
+  "maDC": "DC017",
+  "maDon": "D017",
+  "tienCoc": 900000,
+  "_hanGio": null,
+  "daBaoChuyenCoc": true,
+  "tienHoanCoc": 720000
+ },
+ {
+  "maDC": "DC018",
+  "maDon": "D018",
+  "tienCoc": 1080000,
+  "_hanGio": null,
+  "daBaoChuyenCoc": true,
+  "tienHoanCoc": 1080000
+ },
+ {
+  "maDC": "DC019",
+  "maDon": "D019",
+  "tienCoc": 600000,
+  "_hanGio": null,
+  "daBaoChuyenCoc": true,
+  "tienHoanCoc": 600000
+ },
+ {
+  "maDC": "DC020",
+  "maDon": "D020",
+  "tienCoc": 1350000,
+  "_hanGio": null,
+  "daBaoChuyenCoc": true,
+  "tienHoanCoc": 1350000
+ },
+ {
+  "maDC": "DC021",
+  "maDon": "D021",
+  "tienCoc": 1050000,
+  "_hanGio": null,
+  "daBaoChuyenCoc": true,
+  "tienHoanCoc": 900000
+ },
+ {
+  "maDC": "DC022",
+  "maDon": "D022",
+  "tienCoc": 900000,
+  "_hanGio": null,
+  "daBaoChuyenCoc": true,
+  "tienHoanCoc": 900000
+ },
+ {
+  "maDC": "DC023",
+  "maDon": "D023",
+  "tienCoc": 1140000,
+  "_hanGio": null,
+  "daBaoChuyenCoc": true,
+  "tienHoanCoc": 1140000
+ },
+ {
+  "maDC": "DC024",
+  "maDon": "D024",
+  "tienCoc": 1350000,
+  "_hanGio": null,
+  "daBaoChuyenCoc": true,
+  "tienHoanCoc": 1350000
+ },
+ {
+  "maDC": "DC025",
+  "maDon": "D025",
+  "tienCoc": 1080000,
+  "_hanGio": null,
+  "daBaoChuyenCoc": true,
+  "tienHoanCoc": 1080000
+ }
+]

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="only light" />
+    <title>Báo cáo thống kê – Quản trị HuangStyle</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../assets/css/fonts.css" />
+    <link rel="stylesheet" href="../assets/vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="../assets/vendor/fa/css/all.min.css" />
+    <link rel="stylesheet" href="../assets/css/style.css" />
+    <link rel="stylesheet" href="../assets/css/admin.css" />
+    <link rel="stylesheet" href="../assets/css/pages/ad-bao-cao.css" />
+  </head>
+  <body class="adm">
+    <div class="shell">
+      <aside class="side" id="side" aria-label="Menu quản trị">
+        <a class="brand" href="index.html"><img src="../assets/img/logo.svg" alt="" /><span>Huang<b>Style</b></span></a>
+        <a class="mi" data-id="index" data-roles="Nhân viên,Chủ cửa hàng" href="index.html"><i class="fa-solid fa-chart-pie"></i>Tổng quan</a>
+        <a class="mi" data-id="don-thue" data-roles="Nhân viên,Chủ cửa hàng" href="don-thue.html"><i class="fa-solid fa-file-invoice"></i>Quản lý đơn thuê<span class="badge-n" title="Việc đang chờ xử lý"></span></a>
+        <a class="mi" data-id="khach-hang" data-roles="Nhân viên,Chủ cửa hàng" href="khach-hang.html"><i class="fa-solid fa-users"></i>Quản lý khách hàng</a>
+        <div class="grp" data-roles="Chủ cửa hàng">Cửa hàng</div>
+        <a class="mi" data-id="trang-phuc" data-roles="Chủ cửa hàng" href="trang-phuc.html"><i class="fa-solid fa-shirt"></i>Quản lý trang phục</a>
+        <a class="mi" data-id="kho" data-roles="Chủ cửa hàng" href="kho.html"><i class="fa-solid fa-boxes-stacked"></i>Quản lý kho</a>
+        <a class="mi" data-id="nha-cung-cap" data-roles="Chủ cửa hàng" href="nha-cung-cap.html"><i class="fa-solid fa-truck-field"></i>Quản lý nhà cung cấp</a>
+        <div class="grp" data-roles="Chủ cửa hàng">Nhân sự</div>
+        <a class="mi" data-id="nhan-vien" data-roles="Chủ cửa hàng" href="nhan-vien.html"><i class="fa-solid fa-id-badge"></i>Quản lý nhân viên</a>
+        <a class="mi" data-id="tai-khoan" data-roles="Chủ cửa hàng" href="tai-khoan.html"><i class="fa-solid fa-user-shield"></i>Quản lý tài khoản và phân quyền</a>
+        <div class="grp" data-roles="Chủ cửa hàng">Thống kê</div>
+        <a class="mi" data-id="bao-cao" data-roles="Chủ cửa hàng" href="bao-cao.html"><i class="fa-solid fa-chart-line"></i>Báo cáo thống kê</a>
+        <div class="foot">
+          <div class="fw-semibold" id="aName"></div>
+          <div class="text-muted2 small mb-2" id="aRole"></div>
+          <button class="btn btn-line btn-sm w-100" id="aLogout"><i class="fa-solid fa-right-from-bracket me-1"></i>Đăng xuất</button>
+        </div>
+      </aside>
+      <div class="main">
+        <header class="top">
+          <button class="btn btn-line btn-sm burger" id="aBurger" aria-label="Mở menu"><i class="fa-solid fa-bars"></i></button>
+          <h1>Báo cáo thống kê</h1>
+          <div class="who">
+            <span class="role" id="aRoleTag"></span>
+            <span class="nm" id="aNm"></span>
+            <span class="av" id="aAv" aria-hidden="true"></span>
+          </div>
+        </header>
+        <main class="page" id="page">
+          <div class="card-a d-none" id="noQuyen">
+            <div class="empty"><i class="fa-regular fa-hand"></i>Chức năng này chỉ dành cho Chủ cửa hàng. Tài khoản nhân viên không có quyền truy cập.</div>
+            <div class="text-center"><a class="btn btn-ink" href="index.html">Về trang tổng quan</a></div>
+          </div>
+          <form class="toolbar" id="f" novalidate>
+            <label class="d-flex align-items-center gap-2">Từ ngày <input type="date" class="form-control" id="tu" /></label>
+            <label class="d-flex align-items-center gap-2">Đến ngày <input type="date" class="form-control" id="den" /></label>
+            <button class="btn btn-son" type="submit"><i class="fa-solid fa-chart-column me-1"></i>Xem</button>
+            <span class="fld-err" id="err" role="alert"></span>
+          </form>
+          <div class="row g-3">
+            <div class="col-12">
+              <div class="card-a">
+                <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-2">
+                  <div>
+                    <h2 class="h6 mb-1">Doanh thu</h2>
+                    <div class="text-muted2 small">Tính trên các đơn đã hoàn tất, theo ngày trả thực tế. Gồm tiền thuê, phí giao, phí trả muộn và tiền phạt hư hỏng.</div>
+                  </div>
+                  <div class="text-end">
+                    <div class="display-6 fw-bold" id="dt">0đ</div>
+                    <div class="small text-muted2" id="dtSub"></div>
+                  </div>
+                </div>
+                <div id="dtNone"><div class="notice info d-none"><i class="fa-solid fa-circle-info"></i><div>Không có dữ liệu trong khoảng thời gian này</div></div></div>
+                <div class="chartbox" id="dtBox"><canvas id="cDt" role="img" aria-label="Biểu đồ doanh thu theo thời gian"></canvas></div>
+              </div>
+            </div>
+            <div class="col-lg-7">
+              <div class="card-a h-100">
+                <h2 class="h6 mb-1">Trang phục được thuê nhiều</h2>
+                <div class="text-muted2 small mb-2">Đếm số đơn có ngày nhận trong khoảng đã chọn, không tính đơn đã hủy.</div>
+                <div id="topNone"><div class="notice info d-none"><i class="fa-solid fa-circle-info"></i><div>Không có dữ liệu trong khoảng thời gian này</div></div></div>
+                <div id="topBox">
+                  <div class="chartbox" style="height: 260px"><canvas id="cTop" role="img" aria-label="Biểu đồ trang phục thuê nhiều"></canvas></div>
+                  <div id="topList" class="mt-3"></div>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-5">
+              <div class="card-a h-100">
+                <h2 class="h6 mb-1">Tỷ lệ hủy đơn</h2>
+                <div class="text-muted2 small mb-2">Tính trên các đơn đặt trong khoảng đã chọn.</div>
+                <div id="huyNone"><div class="notice info d-none"><i class="fa-solid fa-circle-info"></i><div>Không có dữ liệu trong khoảng thời gian này</div></div></div>
+                <div id="huyBox">
+                  <div class="chartbox" style="height: 220px"><canvas id="cHuy" role="img" aria-label="Biểu đồ tỷ lệ hủy đơn"></canvas></div>
+                  <div class="text-center mt-3">
+                    <span class="display-6 fw-bold" id="huyPct">0%</span>
+                    <div class="small text-muted2" id="huySub"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+    <div class="scrim" id="aScrim"></div>
+    <div class="modal fade" id="mConfirm" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h5 mb-0">Xác nhận</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+          </div>
+          <div class="modal-body cf-body"></div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-line" data-bs-dismiss="modal">Không</button>
+            <button type="button" class="btn btn-son cf-ok">Đồng ý</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="toast-wrap" role="status" aria-live="polite"></div>
+    <div id="tplToast" class="d-none" aria-hidden="true">
+      <div class="toast-hs"><i class="fa-solid"></i><span></span></div>
+    </div>
+    <div id="tplRank" class="d-none" aria-hidden="true">
+      <div class="rank"><span class="n"></span><div class="flex-grow-1"><div class="d-flex justify-content-between"><span class="ten"></span><b class="so"></b></div></div></div>
+    </div>
+    <script src="../assets/vendor/jquery/jquery.min.js"></script>
+    <script src="../assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="../assets/vendor/chartjs/chart.umd.js"></script>
+    <script src="../assets/js/store.js"></script>
+    <script src="../assets/js/rules.js"></script>
+    <script src="../assets/js/ui.js"></script>
+    <script src="../assets/js/admin-ui.js"></script>
+    <script src="../assets/js/pages/ad-bao-cao.js"></script>
+  </body>
+</html>

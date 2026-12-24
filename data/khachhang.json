@@ -1,0 +1,38 @@
+[
+ {
+  "maKH": "KH01",
+  "maTK": "TK03",
+  "hoTen": "Nguyễn Thị Lan",
+  "soDienThoai": "0912345678",
+  "ghiChu": "",
+  "biHanChe": false,
+  "lyDoHanChe": ""
+ },
+ {
+  "maKH": "KH02",
+  "maTK": "TK04",
+  "hoTen": "Trần Quang Minh",
+  "soDienThoai": "0987654321",
+  "ghiChu": "",
+  "biHanChe": false,
+  "lyDoHanChe": ""
+ },
+ {
+  "maKH": "KH03",
+  "maTK": "TK05",
+  "hoTen": "Lê Anh Tuấn",
+  "soDienThoai": "0905123456",
+  "ghiChu": "Trả trang phục hư hỏng nặng, chưa bồi thường",
+  "biHanChe": true,
+  "lyDoHanChe": "Chưa bồi thường hư hỏng ở lần thuê trước"
+ },
+ {
+  "maKH": "KH04",
+  "maTK": "TK06",
+  "hoTen": "Phạm Thu Hòa",
+  "soDienThoai": "0936111222",
+  "ghiChu": "",
+  "biHanChe": false,
+  "lyDoHanChe": ""
+ }
+]

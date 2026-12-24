@@ -1,0 +1,23 @@
+[
+ {
+  "maNCC": "NCC01",
+  "tenNCC": "Xưởng may Hà Phương",
+  "soDienThoai": "0243111222",
+  "diaChi": "Hà Đông, Hà Nội",
+  "trangThai": "Đang hợp tác"
+ },
+ {
+  "maNCC": "NCC02",
+  "tenNCC": "Cosplay Station",
+  "soDienThoai": "0283222333",
+  "diaChi": "Quận 3, TP.HCM",
+  "trangThai": "Đang hợp tác"
+ },
+ {
+  "maNCC": "NCC03",
+  "tenNCC": "Tiệm cho thuê Mộc Lan",
+  "soDienThoai": "0246333444",
+  "diaChi": "Cầu Giấy, Hà Nội",
+  "trangThai": "Ngừng hợp tác"
+ }
+]

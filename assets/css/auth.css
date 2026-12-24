@@ -1,0 +1,56 @@
+/* Kiểu chung của trang đăng nhập và đăng ký */
+.auth-art {
+  background: radial-gradient(800px 400px at 20% 0%, #3a3680 0, transparent 60%), var(--ink);
+  color: #fff;
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.auth-art img {
+  max-width: 380px;
+  width: 100%;
+  margin: 1.5rem auto 0;
+  opacity: 0.95;
+}
+
+.auth-art h2 {
+  font-size: 2rem;
+}
+
+.auth-art p {
+  color: #cfcdea;
+}
+
+.auth-form {
+  padding: 3rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+}
+
+.auth-form .in {
+  width: 100%;
+  max-width: 420px;
+}
+
+@media (max-width: 860px) {
+  .auth-art {
+    display: none;
+  }
+}
+
+.auth-art {
+  background: var(--grad);
+  color: #fff;
+}
+
+.auth-art p {
+  color: #fff3ef;
+}
+
+.auth-form {
+  background: #fff;
+}

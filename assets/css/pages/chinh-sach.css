@@ -1,0 +1,6 @@
+/* Kiểu riêng của trang chinh-sach */
+.table-hs th {
+  font-size: 0.82rem;
+  color: var(--muted);
+  font-weight: 600;
+}

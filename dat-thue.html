@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="only light" />
+    <title>Đặt thuê – HuangStyle</title>
+    <meta name="description" content="Chọn ngày, hình thức nhận và gửi đơn thuê trang phục." />
+    <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/css/fonts.css" />
+    <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="assets/vendor/fa/css/all.min.css" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/calendar.css" />
+    <link rel="stylesheet" href="assets/css/pages/dat-thue.css" />
+  </head>
+  <body>
+    <div id="hdr"></div>
+    <main id="main">
+      <div class="pagehead">
+        <div class="container">
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="index.html">Trang chủ</a></li>
+              <li class="breadcrumb-item"><a href="trang-phuc.html">Trang phục</a></li>
+              <li class="breadcrumb-item active" aria-current="page">Đặt thuê</li>
+            </ol>
+          </nav>
+          <h1>Đặt thuê trang phục</h1>
+        </div>
+      </div>
+      <div class="container py-4" id="page">
+        <!-- Khối 1: tài khoản bị hạn chế thuê (ẩn, chỉ hiện khi cần) -->
+        <div class="empty d-none" id="viewHanChe">
+          <i class="fa-solid fa-ban"></i>
+          <h3>Tài khoản của bạn đang bị hạn chế thuê</h3>
+          <p>Bạn vẫn xem được trang phục và đơn cũ. Hãy liên hệ cửa hàng để được hỗ trợ.</p>
+          <a class="btn btn-ink" href="trang-phuc.html">Về danh sách trang phục</a>
+        </div>
+
+        <!-- Khối 2: biểu mẫu đặt thuê -->
+        <div id="viewForm" class="d-none">
+          <div class="stepper" aria-label="Các bước"><span class="on"><b>1</b>Chọn kích cỡ và ngày</span><i class="sep"></i><span class="on"><b>2</b>Hình thức nhận</span><i class="sep"></i><span><b>3</b>Chờ xác nhận</span><i class="sep"></i><span><b>4</b>Đặt cọc QR</span></div>
+          <div class="row g-4">
+            <div class="col-lg-8">
+              <form id="f" novalidate>
+                <div class="card-plain mb-3">
+                  <h2>1. Kích cỡ và ngày thuê</h2>
+                  <div class="mini mb-3">
+                    <img id="tpImg" src="" alt="" />
+                    <div>
+                      <a class="fw-semibold text-body" id="tpTen" href="#"></a>
+                      <div class="text-muted2 small" id="tpPhu"></div>
+                    </div>
+                  </div>
+                  <div class="form-label">Kích cỡ</div>
+                  <div class="chips mb-1" id="sizes"></div>
+                  <div class="text-danger small mb-3" id="eSize"></div>
+                  <div class="row g-2 mb-3">
+                    <div class="col-6">
+                      <label class="form-label small" for="dNhan">Ngày nhận</label>
+                      <input class="form-control" type="date" id="dNhan" />
+                    </div>
+                    <div class="col-6">
+                      <label class="form-label small" for="dTra">Ngày trả</label>
+                      <input class="form-control" type="date" id="dTra" />
+                    </div>
+                  </div>
+                  <div id="cal">
+                    <div class="cal">
+                      <div class="cal-months"></div>
+                      <div class="cal-legend">
+                        <span><i style="background: var(--ok-soft); border: 1px solid #9fd8c6"></i>Còn trống</span>
+                        <span><i style="background: var(--bad-soft); border: 1px solid #efb8b0"></i>Đã hết</span>
+                        <span><i style="background: var(--son)"></i>Ngày bạn chọn</span>
+                        <span><i style="background: #fff; border: 1px solid var(--line)"></i>Ngoài thời gian nhận đặt</span>
+                      </div>
+                      <div class="cal-msg small mt-2" role="status"></div>
+                    </div>
+                  </div>
+                  <div class="text-danger small mt-2" id="eDate" role="alert"></div>
+                </div>
+
+                <div class="card-plain mb-3">
+                  <h2>2. Hình thức nhận trang phục</h2>
+                  <div class="opts row g-2">
+                    <div class="col-md-6">
+                      <input type="radio" name="hinh" id="h1" value="Nhận tại cửa hàng" checked />
+                      <label class="opt" for="h1">
+                        <b><i class="fa-solid fa-store me-2"></i>Nhận tại cửa hàng</b>
+                        <div class="small text-muted2">Miễn phí · 8:00–21:00 hằng ngày</div>
+                      </label>
+                    </div>
+                    <div class="col-md-6">
+                      <input type="radio" name="hinh" id="h2" value="Giao tận nơi" />
+                      <label class="opt" for="h2">
+                        <b><i class="fa-solid fa-truck-fast me-2"></i>Giao tận nơi</b>
+                        <div class="small text-muted2">Phí giao 30.000đ</div>
+                      </label>
+                    </div>
+                  </div>
+                  <div id="giao" class="d-none mt-3">
+                    <div class="mb-3">
+                      <label class="form-label" for="dc">Địa chỉ giao hàng</label>
+                      <input class="form-control" id="dc" autocomplete="street-address" placeholder="Số nhà, đường, phường, quận" />
+                      <div class="invalid-feedback"></div>
+                    </div>
+                    <div>
+                      <label class="form-label" for="sdt">Số điện thoại người nhận</label>
+                      <input class="form-control" id="sdt" inputmode="tel" autocomplete="tel" />
+                      <div class="invalid-feedback"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card-plain mb-3">
+                  <h2>3. Thanh toán</h2>
+                  <div class="row g-3 align-items-center">
+                    <div class="col-sm-8">
+                      <div class="d-flex gap-3 mb-3">
+                        <i class="fa-solid fa-qrcode fa-lg mt-1" style="color: var(--son); width: 1.6rem; flex: none; text-align: center"></i>
+                        <div>
+                          <b>Tiền cọc: chuyển khoản quét mã QR</b>
+                          <div class="small text-muted2">Sau khi cửa hàng xác nhận đơn, bạn quét mã để chuyển cọc <b id="tienCoc"></b> trong vòng 24 giờ (mã QR mô phỏng, không có giao dịch thật).</div>
+                        </div>
+                      </div>
+                      <div class="d-flex gap-3">
+                        <i class="fa-solid fa-money-bill-wave fa-lg mt-1" style="color: var(--ok); width: 1.6rem; flex: none; text-align: center"></i>
+                        <div>
+                          <b>Tiền thuê và phí giao: thanh toán khi nhận đồ</b>
+                          <div class="small text-muted2">Trả bằng tiền mặt hoặc chuyển khoản khi nhận trang phục.</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-sm-4 text-center">
+                      <div style="max-width: 120px; margin: auto; opacity: 0.9">
+                        <img id="qr" src="assets/img/qr-chuyen-khoan.svg" alt="Mã QR chuyển khoản (minh họa)" style="width: 100%" />
+                      </div>
+                      <div class="small text-muted2 mt-1">Mã QR mẫu</div>
+                    </div>
+                  </div>
+                </div>
+              </form>
+            </div>
+
+            <div class="col-lg-4">
+              <div class="card-plain sticky-sum">
+                <h2>Tóm tắt đơn</h2>
+                <div id="sum">
+                  <div class="sum-line"><span class="k">Kích cỡ</span><span><span class="text-muted2" id="sSizeNo">Chưa chọn</span><span id="sSize"></span></span></div>
+                  <!-- Khi đã chọn đủ ngày hợp lệ -->
+                  <div id="sumOk" class="d-none">
+                    <div class="sum-line"><span class="k">Ngày nhận</span><span id="sNhan"></span></div>
+                    <div class="sum-line"><span class="k">Ngày trả</span><span id="sTra"></span></div>
+                    <div class="sum-line"><span class="k">Số ngày thuê</span><span id="sSoNgay"></span></div>
+                    <div class="sum-line"><span class="k">Tiền thuê<span id="sGiamBox"><br /><small id="sGiam"></small></span></span><span id="sTienThue"></span></div>
+                    <div class="sum-line"><span class="k">Phí giao</span><span id="sPhiGiao"></span></div>
+                    <div class="sum-line total"><span class="k">Thanh toán khi nhận</span><span id="sPhaiTra"></span></div>
+                    <div class="sum-line"><span class="k">Tiền cọc đặt trước<br /><small>Hoàn lại khi trả đúng hạn</small></span><span id="sCoc"></span></div>
+                  </div>
+                  <!-- Khi chưa chọn ngày -->
+                  <div id="sumNo">
+                    <div class="sum-line"><span class="k">Ngày thuê</span><span class="text-muted2">Chưa chọn</span></div>
+                    <div class="sum-line total"><span class="k">Tiền thuê</span><span>—</span></div>
+                  </div>
+                </div>
+                <div class="notice warn mt-3 mb-3" style="font-size: 0.85rem">
+                  <i class="fa-solid fa-circle-info"></i>
+                  <div>Cửa hàng sẽ xác nhận đơn. Sau đó bạn có <b>24 giờ</b> để đặt cọc, quá hạn đơn tự hủy.</div>
+                </div>
+                <div class="text-danger small mb-2" id="eTop" role="alert"></div>
+                <button class="btn btn-son btn-lg w-100" id="submit" type="button">Xác nhận đặt thuê</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Khối 3: đã gửi đơn thành công -->
+        <div class="row justify-content-center d-none" id="viewXong">
+          <div class="col-lg-7">
+            <div class="card-plain text-center py-5">
+              <div class="mb-3" style="font-size: 3rem; color: var(--ok)"><i class="fa-solid fa-circle-check"></i></div>
+              <h2 class="serif h3 mb-2" style="font-family: var(--serif); font-size: 1.7rem" id="xongTieuDe"></h2>
+              <p class="text-muted2 mb-1">Đơn đang chờ cửa hàng xác nhận.</p>
+              <p class="text-muted2 mb-4">Khi được xác nhận, bạn sẽ có 24 giờ để đặt cọc. Hãy theo dõi trong mục Đơn của tôi.</p>
+              <div class="d-flex gap-2 justify-content-center flex-wrap">
+                <a class="btn btn-son" id="xongXem" href="#">Xem đơn thuê</a>
+                <a class="btn btn-line" href="trang-phuc.html">Tiếp tục xem trang phục</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <div id="ftr"></div>
+    <div class="toast-wrap" role="status" aria-live="polite"></div>
+    <div id="tplToast" class="d-none" aria-hidden="true">
+      <div class="toast-hs"><i class="fa-solid"></i><span></span></div>
+    </div>
+    <div id="tplSize" class="d-none" aria-hidden="true">
+      <label><input type="radio" name="size" value="" /><span class="chip"></span></label>
+    </div>
+    <div id="tplCalMonth" class="d-none" aria-hidden="true">
+      <div class="cal-m">
+        <div class="cal-head">
+          <button type="button" class="cal-nav prev" aria-label="Tháng trước"><i class="fa-solid fa-chevron-left"></i></button>
+          <span class="mname"></span>
+          <button type="button" class="cal-nav next" aria-label="Tháng sau"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+        <div class="cal-grid">
+          <div class="cal-dow">T2</div><div class="cal-dow">T3</div><div class="cal-dow">T4</div><div class="cal-dow">T5</div><div class="cal-dow">T6</div><div class="cal-dow">T7</div><div class="cal-dow">CN</div>
+        </div>
+      </div>
+    </div>
+    <div id="tplCalDay" class="d-none" aria-hidden="true"><button type="button" class="cal-day"></button></div>
+    <div id="tplCalBlank" class="d-none" aria-hidden="true"><span class="cal-day blank"></span></div>
+    <script src="assets/vendor/jquery/jquery.min.js"></script>
+    <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/store.js"></script>
+    <script src="assets/js/rules.js"></script>
+    <script src="assets/js/ui.js"></script>
+    <script src="assets/js/pages/dat-thue.js"></script>
+  </body>
+</html>

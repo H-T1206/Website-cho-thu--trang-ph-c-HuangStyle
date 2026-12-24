@@ -1,0 +1,32 @@
+/* Kiểu riêng của trang gio-thue */
+.citem {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr) auto;
+  gap: 0.9rem;
+  align-items: center;
+}
+
+.citem img {
+  width: 84px;
+  height: 105px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+}
+
+.citem .cinfo {
+  min-width: 0;
+}
+
+@media (max-width: 575px) {
+  .citem {
+    grid-template-columns: 70px minmax(0, 1fr);
+  }
+  .citem img {
+    width: 70px;
+    height: 88px;
+  }
+  .citem .cside {
+    grid-column: 1 / -1;
+  }
+}

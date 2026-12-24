@@ -1,0 +1,51 @@
+/* Kiểu riêng của trang dat-coc */
+/* ---------- Đặt cọc ---------- */
+.qrbox {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 1.2rem;
+  text-align: center;
+}
+
+.qrbox img {
+  width: 100%;
+  max-width: 230px;
+  height: auto;
+}
+
+.countdown {
+  font-family: var(--font);
+  font-variant-numeric: tabular-nums;
+  font-size: 2.1rem;
+  font-weight: 700;
+  color: var(--son);
+}
+
+.countdown.late {
+  color: var(--bad);
+}
+
+.bankrow {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px dashed var(--line);
+  font-size: 0.94rem;
+}
+
+.bankrow:last-child {
+  border: 0;
+}
+
+.bankrow .k {
+  color: var(--muted);
+}
+
+.copy-btn {
+  border: 0;
+  background: transparent;
+  color: var(--info);
+  padding: 0 0.3rem;
+}

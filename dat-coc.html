@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="only light" />
+    <title>Đặt cọc – HuangStyle</title>
+    <meta name="description" content="Chuyển tiền cọc cho đơn thuê trong 24 giờ." />
+    <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/css/fonts.css" />
+    <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="assets/vendor/fa/css/all.min.css" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/pages/dat-coc.css" />
+  </head>
+  <body>
+    <div id="hdr"></div>
+    <main id="main">
+      <div class="pagehead">
+        <div class="container">
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="index.html">Trang chủ</a></li>
+              <li class="breadcrumb-item"><a href="don-cua-toi.html">Đơn của tôi</a></li>
+              <li class="breadcrumb-item active" aria-current="page">Đặt cọc</li>
+            </ol>
+          </nav>
+          <h1>Đặt cọc đơn thuê</h1>
+        </div>
+      </div>
+      <div class="container py-4" id="page">
+        <!-- Khối 1: không tìm thấy đơn -->
+        <div class="empty d-none" id="viewKhongThay">
+          <i class="fa-regular fa-file-circle-question"></i>
+          <h3>Không tìm thấy đơn thuê</h3>
+          <a class="btn btn-ink mt-2" href="don-cua-toi.html">Về đơn của tôi</a>
+        </div>
+
+        <!-- Khối 2: thông báo theo trạng thái đơn (chờ xác nhận, đã hủy, đã cọc, đã báo chuyển cọc) -->
+        <div class="row justify-content-center d-none" id="viewNote">
+          <div class="col-lg-7">
+            <div class="notice" id="noteBox">
+              <i class="fa-solid fa-lg" id="noteIc"></i>
+              <div><b id="noteT"></b><br /><span id="noteSub"></span></div>
+            </div>
+            <a class="btn btn-line mt-3 xemDon" href="#">Xem chi tiết đơn</a>
+          </div>
+        </div>
+
+        <!-- Khối 3: trang chuyển khoản đặt cọc -->
+        <div class="row g-4 d-none" id="viewCoc">
+          <div class="col-lg-7">
+            <div class="card-plain mb-3">
+              <div class="row align-items-center g-3">
+                <div class="col-sm-7">
+                  <div class="text-muted2 small">Thời gian còn lại để đặt cọc</div>
+                  <div class="countdown" id="cd" aria-live="off">--:--:--</div>
+                  <div class="small text-muted2">Hạn: <span id="han"></span>. Quá hạn, đơn tự hủy và không hoàn.</div>
+                </div>
+                <div class="col-sm-5 text-sm-end">
+                  <div class="small text-muted2">Số tiền cọc</div>
+                  <div class="price" style="font-size: 1.8rem" id="cocTien"></div>
+                </div>
+              </div>
+            </div>
+            <div class="card-plain mb-3">
+              <h2>Thông tin chuyển khoản</h2>
+              <div class="bankrow"><span class="k">Ngân hàng</span><span class="fw-semibold">Ngân hàng mẫu (demo)</span></div>
+              <div class="bankrow"><span class="k">Số tài khoản</span><span class="fw-semibold">0123 456 789 <button class="copy-btn" data-c="0123456789" aria-label="Sao chép Số tài khoản"><i class="fa-regular fa-copy"></i></button></span></div>
+              <div class="bankrow"><span class="k">Chủ tài khoản</span><span class="fw-semibold">HUANG STYLE</span></div>
+              <div class="bankrow"><span class="k">Số tiền</span><span class="fw-semibold"><span id="bSoTien"></span> <button class="copy-btn" id="bSoTienCopy" data-c="" aria-label="Sao chép Số tiền"><i class="fa-regular fa-copy"></i></button></span></div>
+              <div class="bankrow"><span class="k">Nội dung</span><span class="fw-semibold"><span id="bNoiDung"></span> <button class="copy-btn" id="bNoiDungCopy" data-c="" aria-label="Sao chép Nội dung"><i class="fa-regular fa-copy"></i></button></span></div>
+            </div>
+            <div class="notice info">
+              <i class="fa-solid fa-circle-info"></i>
+              <div>Đây là bản mô phỏng: không có giao dịch thật. Sau khi bấm nút bên dưới, nhân viên sẽ xác nhận cọc ở phía quản trị.</div>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="qrbox mb-3">
+              <img id="qr" src="assets/img/qr-chuyen-khoan.svg" alt="Mã QR chuyển khoản (minh họa)" />
+              <div class="small text-muted2 mt-2">Quét mã bằng ứng dụng ngân hàng (mã minh họa)</div>
+            </div>
+            <div class="card-plain">
+              <div class="mini mb-3">
+                <img id="tpImg" src="" alt="" />
+                <div>
+                  <b id="tpTen"></b>
+                  <div class="small text-muted2" id="tpPhu"></div>
+                </div>
+              </div>
+              <button class="btn btn-son btn-lg w-100" id="paid"><i class="fa-solid fa-circle-check me-2"></i>Tôi đã chuyển cọc</button>
+              <a class="btn btn-line mt-2 w-100 xemDon" href="#">Xem chi tiết đơn</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <div id="ftr"></div>
+    <div class="toast-wrap" role="status" aria-live="polite"></div>
+    <div id="tplToast" class="d-none" aria-hidden="true">
+      <div class="toast-hs"><i class="fa-solid"></i><span></span></div>
+    </div>
+    <script src="assets/vendor/jquery/jquery.min.js"></script>
+    <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/store.js"></script>
+    <script src="assets/js/rules.js"></script>
+    <script src="assets/js/ui.js"></script>
+    <script src="assets/js/pages/dat-coc.js"></script>
+  </body>
+</html>

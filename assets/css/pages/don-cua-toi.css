@@ -1,0 +1,106 @@
+/* Kiểu riêng của trang don-cua-toi */
+.tabs-status {
+  display: flex;
+  gap: 0.4rem;
+  overflow-x: auto;
+  padding: 0.2rem 0 0.6rem;
+  scrollbar-width: thin;
+}
+
+.tabs-status button {
+  flex: none;
+}
+
+.ocard {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 1rem;
+  display: grid;
+  grid-template-columns: 84px 1fr auto;
+  gap: 1rem;
+  align-items: center;
+}
+
+.ocard img {
+  width: 84px;
+  height: 104px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+}
+
+.ocard h3 {
+  font-family: var(--font);
+  font-size: 1.02rem;
+  font-weight: 600;
+  margin: 0.2rem 0;
+}
+
+.ocard .meta {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.ocard .side {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: flex-end;
+}
+
+@media (max-width: 575px) {
+  .ocard {
+    grid-template-columns: 70px 1fr;
+  }
+  .ocard img {
+    width: 70px;
+    height: 90px;
+  }
+  .ocard .side {
+    grid-column: 1/-1;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+  }
+}
+
+@media (max-width: 575px) {
+  .ocard {
+    grid-template-columns: 70px minmax(0, 1fr);
+  }
+  .ocard .side {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .ocard .side .d-flex {
+    margin-left: auto;
+  }
+}
+
+.ocard > div {
+  min-width: 0;
+}
+
+.ocard {
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s,
+    border-color 0.2s;
+}
+
+.ocard:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+  border-color: #d9d2f3;
+}
+
+.ocard img {
+  transition: transform 0.3s;
+}
+
+.ocard:hover img {
+  transform: scale(1.04);
+}

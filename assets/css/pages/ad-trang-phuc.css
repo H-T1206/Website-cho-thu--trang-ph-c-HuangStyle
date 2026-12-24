@@ -1,0 +1,12 @@
+/* Kiểu riêng của trang quản trị ad-trang-phuc */
+.adm .tbl td.nw {
+  white-space: nowrap;
+}
+
+.adm .thumb {
+  width: 42px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 6px;
+  background: #f2eef8;
+}

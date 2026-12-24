@@ -1,0 +1,74 @@
+/* Kiểu riêng của trang quản trị ad-index */
+.adm .stat {
+  display: flex;
+  gap: 0.9rem;
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 1rem 1.1rem;
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  color: var(--ink);
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+
+.adm a.stat:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -14px rgba(29, 27, 58, 0.3);
+}
+
+.adm .stat .ic {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 1.2rem;
+  flex: none;
+}
+
+.adm .stat .v {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.adm .stat .l {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.adm .ic-c {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+.adm .ic-b {
+  background: var(--info-soft);
+  color: var(--info);
+}
+
+.adm .ic-g {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.adm .ic-r {
+  background: var(--bad-soft);
+  color: var(--bad);
+}
+
+.adm .ic-p {
+  background: var(--indigo-soft);
+  color: var(--indigo);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .adm .side,
+  .adm a.stat {
+    transition: none;
+  }
+}

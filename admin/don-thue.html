@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="only light" />
+    <title>Đơn thuê – Quản trị HuangStyle</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../assets/css/fonts.css" />
+    <link rel="stylesheet" href="../assets/vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="../assets/vendor/fa/css/all.min.css" />
+    <link rel="stylesheet" href="../assets/css/style.css" />
+    <link rel="stylesheet" href="../assets/css/admin.css" />
+    <link rel="stylesheet" href="../assets/css/pages/ad-don-thue.css" />
+  </head>
+  <body class="adm">
+    <div class="shell">
+      <aside class="side" id="side" aria-label="Menu quản trị">
+        <a class="brand" href="index.html"><img src="../assets/img/logo.svg" alt="" /><span>Huang<b>Style</b></span></a>
+        <a class="mi" data-id="index" data-roles="Nhân viên,Chủ cửa hàng" href="index.html"><i class="fa-solid fa-chart-pie"></i>Tổng quan</a>
+        <a class="mi" data-id="don-thue" data-roles="Nhân viên,Chủ cửa hàng" href="don-thue.html"><i class="fa-solid fa-file-invoice"></i>Quản lý đơn thuê<span class="badge-n" title="Việc đang chờ xử lý"></span></a>
+        <a class="mi" data-id="khach-hang" data-roles="Nhân viên,Chủ cửa hàng" href="khach-hang.html"><i class="fa-solid fa-users"></i>Quản lý khách hàng</a>
+        <div class="grp" data-roles="Chủ cửa hàng">Cửa hàng</div>
+        <a class="mi" data-id="trang-phuc" data-roles="Chủ cửa hàng" href="trang-phuc.html"><i class="fa-solid fa-shirt"></i>Quản lý trang phục</a>
+        <a class="mi" data-id="kho" data-roles="Chủ cửa hàng" href="kho.html"><i class="fa-solid fa-boxes-stacked"></i>Quản lý kho</a>
+        <a class="mi" data-id="nha-cung-cap" data-roles="Chủ cửa hàng" href="nha-cung-cap.html"><i class="fa-solid fa-truck-field"></i>Quản lý nhà cung cấp</a>
+        <div class="grp" data-roles="Chủ cửa hàng">Nhân sự</div>
+        <a class="mi" data-id="nhan-vien" data-roles="Chủ cửa hàng" href="nhan-vien.html"><i class="fa-solid fa-id-badge"></i>Quản lý nhân viên</a>
+        <a class="mi" data-id="tai-khoan" data-roles="Chủ cửa hàng" href="tai-khoan.html"><i class="fa-solid fa-user-shield"></i>Quản lý tài khoản và phân quyền</a>
+        <div class="grp" data-roles="Chủ cửa hàng">Thống kê</div>
+        <a class="mi" data-id="bao-cao" data-roles="Chủ cửa hàng" href="bao-cao.html"><i class="fa-solid fa-chart-line"></i>Báo cáo thống kê</a>
+        <div class="foot">
+          <div class="fw-semibold" id="aName"></div>
+          <div class="text-muted2 small mb-2" id="aRole"></div>
+          <button class="btn btn-line btn-sm w-100" id="aLogout"><i class="fa-solid fa-right-from-bracket me-1"></i>Đăng xuất</button>
+        </div>
+      </aside>
+      <div class="main">
+        <header class="top">
+          <button class="btn btn-line btn-sm burger" id="aBurger" aria-label="Mở menu"><i class="fa-solid fa-bars"></i></button>
+          <h1>Đơn thuê</h1>
+          <div class="who">
+            <span class="role" id="aRoleTag"></span>
+            <span class="nm" id="aNm"></span>
+            <span class="av" id="aAv" aria-hidden="true"></span>
+          </div>
+        </header>
+        <main class="page" id="page">
+          <div class="card-a d-none" id="noQuyen">
+            <div class="empty"><i class="fa-regular fa-hand"></i>Chức năng này chỉ dành cho Chủ cửa hàng. Tài khoản nhân viên không có quyền truy cập.</div>
+            <div class="text-center"><a class="btn btn-ink" href="index.html">Về trang tổng quan</a></div>
+          </div>
+          <!-- Thanh tìm kiếm và lọc -->
+          <div class="toolbar">
+            <div class="grow position-relative">
+              <input class="form-control" id="q" placeholder="Tìm theo mã đơn hoặc tên khách hàng" aria-label="Tìm đơn" />
+            </div>
+            <select class="form-select" id="tt" aria-label="Lọc theo trạng thái">
+              <option value="">Tất cả trạng thái</option>
+              <option value="_viec">Cần xử lý ngay</option>
+            <option>Chờ xác nhận</option>
+            <option>Đã xác nhận</option>
+            <option>Đã đặt cọc</option>
+            <option>Đang thuê</option>
+            <option>Quá hạn</option>
+            <option>Đã trả</option>
+            <option>Hoàn tất</option>
+            <option>Đã hủy</option>
+            </select>
+            <button class="btn btn-line" id="clr" type="button">Xóa lọc</button>
+          </div>
+          <!-- Bảng đơn thuê: các dòng được nhân bản từ mẫu #tplRow -->
+          <div class="tblw">
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>Mã đơn</th><th>Khách hàng</th><th>Trang phục</th><th>Ngày thuê</th><th class="num">Tiền thuê</th><th>Trạng thái</th><th>Việc cần làm</th><th></th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+            <div id="none"><div class="empty d-none"><i class="fa-regular fa-file-circle-xmark"></i>Không tìm thấy đơn thuê</div></div>
+          </div>
+        </main>
+      </div>
+    </div>
+    <div class="scrim" id="aScrim"></div>
+    <!-- Hộp thoại chi tiết đơn -->
+    <div class="modal fade" id="mDetail" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h5 mb-0">Đơn</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3"><span class="status" id="dStatus"></span></div>
+            <dl class="kv">
+              <dt>Khách hàng</dt><dd id="dKhach"></dd>
+              <dt>Trang phục</dt><dd id="dTp"></dd>
+              <dt>Thời gian thuê</dt><dd id="dThoiGian"></dd>
+              <dt>Hình thức nhận</dt>
+              <dd><span id="dHinhThuc"></span><span class="d-none" id="dGiao"><br /><span class="text-muted2"><span id="dDiaChi"></span> · SĐT nhận <span id="dSdtNhan"></span></span></span></dd>
+              <dt>Tiền thuê</dt><dd id="dTienThue"></dd>
+              <dt data-r="phiGiao">Phí giao</dt><dd data-r="phiGiao" id="dPhiGiao"></dd>
+              <dt>Tiền cọc</dt>
+              <dd><span id="dCoc"></span><span class="d-none" id="dCocPill"> <span class="pill"></span></span></dd>
+              <dt data-r="han">Hạn đặt cọc</dt><dd data-r="han" id="dHan"></dd>
+              <dt>Ngày đặt</dt><dd id="dNgayDat"></dd>
+              <dt>Nhân viên xử lý</dt><dd id="dNhanVien"></dd>
+              <dt data-r="huy">Hủy đơn</dt>
+              <dd data-r="huy">Bên hủy: <span id="dBenHuy"></span> · <span id="dNgayHuy"></span><br /><span class="text-muted2">Lý do: <span id="dLyDo"></span></span></dd>
+              <dt data-r="hoanHuy">Hoàn cọc</dt><dd data-r="hoanHuy" id="dHoanHuy"></dd>
+              <dt data-r="tra">Ngày trả thực tế</dt><dd data-r="tra" id="dNgayTra"></dd>
+              <dt data-r="tra">Phí trả muộn</dt><dd data-r="tra" id="dPhiMuon"></dd>
+              <dt data-r="tra">Hư hỏng</dt>
+              <dd data-r="tra"><span class="d-none" id="dHhKhong">Không</span><span class="d-none" id="dHhCo"><span id="dHhMuc"></span> · <span id="dHhTien"></span><br /><span class="text-muted2" id="dHhMoTa"></span></span></dd>
+              <dt data-r="tra" id="dHoanTen"></dt><dd data-r="tra" id="dHoanGiaTri"></dd>
+            </dl>
+            <div class="mt-3">
+              <label class="form-label fw-semibold" for="ghiChu">Ghi chú nội bộ</label>
+              <textarea class="form-control" id="ghiChu" rows="2" placeholder="Chỉ nhân viên thấy ghi chú này"></textarea>
+              <div class="fld-err" id="eNote" role="alert"></div>
+              <button class="btn btn-line btn-sm mt-2" id="luuGhiChu">Lưu ghi chú</button>
+            </div>
+          </div>
+          <div class="modal-footer justify-content-start" id="dFoot">
+            <button class="btn btn-son d-none" id="xn"><i class="fa-solid fa-check me-1"></i>Xác nhận đơn</button>
+            <button class="btn btn-son d-none" id="nhanCoc"><i class="fa-solid fa-money-bill-wave me-1"></i>Xác nhận đã nhận cọc</button>
+            <span class="text-muted2 small me-2 d-none" id="chuaBao">Khách chưa báo chuyển cọc, đơn giữ nguyên.</span>
+            <button class="btn btn-son d-none" id="giao"><i class="fa-solid fa-hand-holding me-1"></i>Giao trang phục</button>
+            <button class="btn btn-son d-none" id="tra"><i class="fa-solid fa-rotate-left me-1"></i>Nhận trả trang phục</button>
+            <button class="btn btn-son d-none" id="tatToan"><i class="fa-solid fa-circle-check me-1"></i>Hoàn cọc và hoàn tất đơn</button>
+            <button class="btn btn-line d-none" id="huy"><i class="fa-solid fa-ban me-1"></i>Hủy đơn</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hộp thoại xác nhận đã nhận cọc -->
+    <div class="modal fade" id="mNhanCoc" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h5 mb-0">Xác nhận đã nhận cọc</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+          </div>
+          <div class="modal-body">Bạn đã kiểm tra khoản chuyển <b id="ncTien"></b> của khách <b id="ncKhach"></b> chưa?</div>
+          <div class="modal-footer">
+            <button class="btn btn-line" data-bs-dismiss="modal">Không</button>
+            <button class="btn btn-son" id="okNhanCoc">Đã nhận cọc</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hộp thoại giao trang phục -->
+    <div class="modal fade" id="mGiao" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h5 mb-0">Giao trang phục</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+          </div>
+          <div class="modal-body">Đã kiểm tra trang phục và phụ kiện cùng khách (<span id="gHinhThuc"></span>)?</div>
+          <div class="modal-footer">
+            <button class="btn btn-line" data-bs-dismiss="modal">Không</button>
+            <button class="btn btn-son" id="okGiao">Giao trang phục</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hộp thoại hoàn cọc và hoàn tất đơn -->
+    <div class="modal fade" id="mTatToan" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h5 mb-0">Hoàn cọc và hoàn tất đơn</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+          </div>
+          <div class="modal-body">
+            <span class="d-none" id="ttHoan">Hoàn lại cho khách <b id="ttHoanTien"></b> (cọc <span id="ttCoc"></span> trừ phí trả muộn <span id="ttMuon"></span> và phạt hư hỏng <span id="ttPhat"></span>).</span>
+            <span class="d-none" id="ttThem">Phí phát sinh lớn hơn tiền cọc. Khách cần thanh toán thêm <b id="ttThemTien"></b>, không hoàn cọc.</span>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-line" data-bs-dismiss="modal">Không</button>
+            <button class="btn btn-son" id="okTatToan">Hoàn tất đơn</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hộp thoại nhận trả trang phục -->
+    <div class="modal fade" id="mTra" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h5 mb-0">Nhận trả đơn</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+          </div>
+          <form novalidate>
+            <div class="modal-body">
+              <div class="notice warn mb-3" id="traMuon">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <div><b>Khách trả muộn <span id="tmNgay"></span> ngày.</b> Phí trả muộn <span id="tmPhi"></span> (50% giá thuê một ngày cho mỗi ngày muộn) sẽ trừ vào tiền cọc.</div>
+              </div>
+              <div class="notice ok mb-3" id="traDung">
+                <i class="fa-solid fa-circle-check"></i>
+                <div>Khách trả đúng hạn, không có phí trả muộn.</div>
+              </div>
+              <div class="row g-3">
+                <div class="col-6">
+                  <label class="form-label" for="f_ngay">Ngày trả thực tế</label>
+                  <input class="form-control" id="f_ngay" name="ngay" type="text" readonly autocomplete="off" />
+                  <div class="fld-err" data-err="ngay" role="alert"></div>
+                </div>
+                <div class="col-6">
+                  <label class="form-label" for="f_mucHuHong">Tình trạng trang phục</label>
+                  <select class="form-select" id="f_mucHuHong" name="mucHuHong">
+                    <option value="Không">Bình thường, không hư hỏng</option>
+                    <option value="Nhẹ">Hư hỏng nhẹ (phạt 20% tiền cọc)</option>
+                    <option value="Nặng">Hư hỏng nặng (phạt 100% tiền cọc, xuất kho)</option>
+                  </select>
+                  <div class="fld-err" data-err="mucHuHong" role="alert"></div>
+                </div>
+                <div class="col-12">
+                  <label class="form-label" for="f_moTa">Mô tả hư hỏng</label>
+                  <textarea class="form-control" id="f_moTa" name="moTa" rows="2" placeholder="Ví dụ: tuột chỉ ở viền áo choàng"></textarea>
+                  <div class="fld-err" data-err="moTa" role="alert"></div>
+                </div>
+              </div>
+              <div class="fld-err mt-2" data-err="_" role="alert"></div>
+              <div class="notice info mt-2" id="sumTra">
+                <i class="fa-solid fa-calculator"></i>
+                <div>Tiền cọc <span id="stCoc"></span> − phí trả muộn <span id="stMuon"></span> − phạt hư hỏng <span id="stPhat"></span> = <b id="stKq"></b></div>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-line" data-bs-dismiss="modal">Hủy</button>
+              <button type="submit" class="btn btn-son">Ghi nhận trả</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hộp thoại hủy đơn -->
+    <div class="modal fade" id="mHuy" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h5 mb-0">Hủy đơn</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+          </div>
+          <form novalidate>
+            <div class="modal-body">
+              <div class="notice info mb-3" id="huyNotice">
+                <i class="fa-solid fa-circle-info"></i>
+                <div><span class="d-none" id="huyDaCoc">Đơn đã nhận cọc. Cửa hàng hủy nên hoàn <b>100% tiền cọc: <span id="huyTien"></span></b>.</span><span class="d-none" id="huyChuaCoc">Đơn chưa nhận cọc nên không có khoản hoàn lại.</span> Sau khi hủy, trang phục được mở lại lịch trống.</div>
+              </div>
+              <div class="row g-3">
+                <div class="col-12">
+                  <label class="form-label" for="f_ly">Lý do hủy <span class="text-danger">*</span></label>
+                  <textarea class="form-control" id="f_ly" name="ly" rows="2" placeholder="Ví dụ: cửa hàng thiếu phụ kiện, báo khách đổi bộ"></textarea>
+                  <div class="fld-err" data-err="ly" role="alert"></div>
+                </div>
+              </div>
+              <div class="fld-err mt-2" data-err="_" role="alert"></div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-line" data-bs-dismiss="modal">Hủy</button>
+              <button type="submit" class="btn btn-danger">Hủy đơn</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="mConfirm" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h5 mb-0">Xác nhận</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+          </div>
+          <div class="modal-body cf-body"></div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-line" data-bs-dismiss="modal">Không</button>
+            <button type="button" class="btn btn-son cf-ok">Đồng ý</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="toast-wrap" role="status" aria-live="polite"></div>
+    <div id="tplToast" class="d-none" aria-hidden="true">
+      <div class="toast-hs"><i class="fa-solid"></i><span></span></div>
+    </div>
+    <!-- Mẫu một dòng của bảng đơn thuê -->
+    <table class="d-none" aria-hidden="true"><tbody id="tplRow">
+      <tr>
+        <td class="fw-semibold ma"></td>
+        <td class="kh"></td>
+        <td><span class="tp"></span> <span class="text-muted2 size"></span></td>
+        <td class="ngay"></td>
+        <td class="num tien"></td>
+        <td><span class="status"></span></td>
+        <td class="viec"><span class="pill"></span></td>
+        <td class="act"><button class="btn btn-line btn-sm" data-id="">Xem và xử lý</button></td>
+      </tr>
+    </tbody></table>
+    <!-- Mẫu số việc chờ trên thanh bên -->
+    <div id="tplBadge" class="d-none" aria-hidden="true"><span class="badge-n" title="Việc đang chờ xử lý"></span></div>
+    <script src="../assets/vendor/jquery/jquery.min.js"></script>
+    <script src="../assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/store.js"></script>
+    <script src="../assets/js/rules.js"></script>
+    <script src="../assets/js/ui.js"></script>
+    <script src="../assets/js/admin-ui.js"></script>
+    <script src="../assets/js/pages/ad-don-thue.js"></script>
+  </body>
+</html>

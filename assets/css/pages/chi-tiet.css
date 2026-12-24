@@ -1,0 +1,124 @@
+/* Kiểu riêng của trang chi-tiet */
+.gallery .thumbs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+  margin-top: 0.6rem;
+}
+
+.gallery .thumbs button {
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+  aspect-ratio: 4/5;
+  opacity: 0.7;
+}
+
+.gallery .thumbs button.on {
+  border-color: var(--ink);
+  opacity: 1;
+}
+
+.gallery .thumbs img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pinfo h1 {
+  font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+}
+
+.pricebox {
+  background: var(--gold-soft);
+  border: 1.5px dashed #d9b85a;
+  border-radius: var(--r);
+  padding: 1rem 1.2rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.pricebox .big {
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.pricebox small {
+  color: var(--muted);
+  display: block;
+}
+
+.tbl-price {
+  width: 100%;
+  font-size: 0.92rem;
+}
+
+.tbl-price td {
+  padding: 0.35rem 0;
+  border-bottom: 1px dashed var(--line);
+}
+
+.tbl-price td:last-child {
+  text-align: right;
+  font-weight: 600;
+}
+
+.btn:hover i.fa-magnifying-glass,
+.btn:hover i.fa-calendar-check {
+  transform: scale(1.2) rotate(-8deg);
+}
+
+.pricebox {
+  background: linear-gradient(120deg, #fff6dc, #fff0e6);
+  border-color: #f2c85b;
+}
+
+.pricebox .big {
+  color: var(--son-d);
+}
+
+.gallery .main img.swap {
+  opacity: 0;
+}
+
+.gallery .thumbs button {
+  transition:
+    opacity 0.2s,
+    transform 0.2s,
+    border-color 0.2s;
+}
+
+.gallery .thumbs button:hover {
+  opacity: 1;
+  transform: translateY(-3px);
+}
+
+.gallery .thumbs button.on {
+  border-color: var(--son);
+}
+
+@media (max-width: 400px) {
+  .pricebox {
+    padding: 0.8rem;
+    gap: 0.6rem;
+  }
+  .pricebox .big {
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .pricebox {
+    padding: 0.8rem;
+    gap: 0.6rem;
+  }
+  .pricebox .big {
+    font-size: 1.3rem;
+  }
+}

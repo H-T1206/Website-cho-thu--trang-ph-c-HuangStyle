@@ -1,0 +1,51 @@
+/* Kiểu riêng của trang trang-phuc */
+/* ---------- Bộ lọc ---------- */
+.filter-box {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 1.1rem 1.2rem;
+}
+
+.filter-box h4 {
+  font-size: 0.95rem;
+  margin: 1.1rem 0 0.5rem;
+}
+
+.filter-box h4:first-child {
+  margin-top: 0;
+}
+
+.active-filters .tagx {
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 999px;
+  padding: 0.2rem 0.4rem 0.2rem 0.8rem;
+  font-size: 0.82rem;
+  margin: 0 0.35rem 0.35rem 0;
+  border: 0;
+}
+
+.active-filters .tagx i {
+  opacity: 0.8;
+}
+
+.offcanvas {
+  --bs-offcanvas-width: 330px;
+}
+
+.sortbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.active-filters .tagx {
+  background: var(--son-soft);
+  color: var(--son-d);
+}
